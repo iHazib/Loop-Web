@@ -171,7 +171,7 @@ try {
     const a = await call('POST', `/brands/${brandId}/ask`, { question: 'Which channel sells the most?' });
     ok(`AI answer: "${String(a.answer).slice(0, 120)}" (tab: ${a.tab})`);
   } else {
-    console.log('  AI skipped (GEMINI_API_KEY not set)');
+    console.log('  AI skipped (no ANTHROPIC_API_KEY or GEMINI_API_KEY)');
   }
 
   console.log('\nAll checks passed.');

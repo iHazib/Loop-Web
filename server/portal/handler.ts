@@ -191,7 +191,7 @@ export async function handlePortal(req: PortalReq): Promise<PortalRes | null> {
     let keepaTokens: unknown = null;
     if (acc.isStaff(who) && keepaConfigured()) { try { keepaTokens = await tokenStatus(); } catch (e) { keepaTokens = { error: (e as Error).message }; } }
     return ok({
-      db: db.dbConfigured(), keepa: keepaConfigured(), ai: ai.aiConfigured(), keepaTokens,
+      db: db.dbConfigured(), keepa: keepaConfigured(), ai: ai.aiConfigured(), aiProvider: acc.isStaff(who) ? ai.aiProvider() : undefined, aiLastError: acc.isStaff(who) ? ai.aiLastError() || undefined : undefined, keepaTokens,
       signedIn: Boolean(who),
       principal: who ? { kind: who.kind, email: who.email, name: who.name, brands: who.kind === 'client' ? who.brands : null } : null,
     });
@@ -491,7 +491,7 @@ export async function handlePortal(req: PortalReq): Promise<PortalRes | null> {
 
   /* ── AI search ── */
   if (method === 'POST' && parts[2] === 'ask') {
-    if (!ai.aiConfigured()) return err(503, 'AI search is not switched on yet (GEMINI_API_KEY missing).');
+    if (!ai.aiConfigured()) return err(503, 'AI search is not switched on yet (add ANTHROPIC_API_KEY or GEMINI_API_KEY).');
     const q = String(body.question ?? '').trim();
     if (q.length < 3) return err(400, 'Type a question first.');
     if (!ai.aiAllowed(who?.email ?? `anon:${brandId}`, who ? 40 : 10)) return err(429, 'Hourly question limit reached. Try again later.');

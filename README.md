@@ -234,7 +234,7 @@ A dashboard per brand with six tabs: **Overview, Channels, Protection, Brand Ana
 - **Weekly sheet:** own sales by channel, ad spend, product cost and minimum price, authorised sellers. Seller alerts stay off until the authorised list exists.
 
 ### Built-in AI (Gemini free tier)
-- Set `GEMINI_API_KEY` (Google AI Studio). Optional `GEMINI_MODEL` (default `gemini-2.5-flash-lite`).
+- Set `ANTHROPIC_API_KEY` (Claude; the monthly API credit included with Claude Max works) and/or `GEMINI_API_KEY` (Google AI Studio). Claude is used first and Gemini takes over if Claude fails, for example when the monthly credit is used up. Optional `ANTHROPIC_MODEL` (default `claude-sonnet-5-5`, used for Ask), `ANTHROPIC_FAST_MODEL` (default `claude-haiku-5-5`, used for keyword ideas and sorting search results) and `GEMINI_MODEL` (default `gemini-2.5-flash-lite`).
 - Used for the **Ask** box on every tab (answers only from that brand's data), and for **Find competitors** (picks Keepa search phrases, sorts results into competitor / compatible / not relevant).
 - Limits: 40 questions per user per hour, 15 competitor searches per hour.
 

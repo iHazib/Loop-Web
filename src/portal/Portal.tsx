@@ -40,7 +40,7 @@ function AskBar({ brandId, enabled }: { brandId: string; enabled: boolean }) {
       <form onSubmit={submit} className="flex items-center gap-2 rounded-2xl border border-line bg-surface px-4 py-2.5 focus-within:border-brand-red/50">
         <Sparkles size={16} className="text-brand-red shrink-0" />
         <input value={q} onChange={(e) => setQ(e.target.value)} disabled={!enabled}
-          placeholder={enabled ? 'Ask anything about this brand, e.g. "which sellers are undercutting us?"' : 'AI search switches on once GEMINI_API_KEY is set'}
+          placeholder={enabled ? 'Ask anything about this brand, e.g. "which sellers are undercutting us?"' : 'AI search switches on once Loopretail adds the AI key'}
           className="flex-1 min-w-0 bg-transparent text-sm text-ink placeholder:text-muted outline-none py-1" />
         <button disabled={!enabled || busy} className="rounded-lg bg-brand-red px-3.5 py-1.5 text-xs font-semibold text-white disabled:opacity-40">{busy ? 'Thinking…' : 'Ask'}</button>
       </form>
