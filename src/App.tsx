@@ -1,12 +1,11 @@
 import { CTA, contactHref } from './components/CTA';
 import { SitePage, Section, Split, CardGrid, Figures, CTABand } from './components/site/Page';
-import { useLenis, Reveal } from './components/home/Smooth';
+import { Reveal } from './components/home/Smooth';
 import { HomeHero, ChannelsSection, MotionSuite, ToolsPreview, AuditToPilot, NumbersLoop, GrowthEngine } from './components/home/Home';
 
 /* Home. One job: show a brand owner what we run, prove it with the dashboard, get the call booked. */
 
 export default function App() {
-  useLenis();
   return (
     <SitePage>
       <HomeHero />

@@ -1,6 +1,6 @@
 import { CTA, contactHref } from '../components/CTA';
-import { SitePage, PageHero, Section, CardGrid, FAQ, CTABand, Related } from '../components/site/Page';
-import { SellerTypes, CompareLive, TakeoverSteps } from '../components/site/MarketplaceViz';
+import { SitePage, PageHero, Section, FAQ, CTABand, Related } from '../components/site/Page';
+import { SellerTypes, CompareLive, TakeoverSteps, ControlLevers } from '../components/site/MarketplaceViz';
 
 function ListingProof() {
   const rows: [string, string, string, string][] = [
@@ -36,21 +36,15 @@ export default function MarketplaceControl() {
         title="Own your listings, your price and your sellers."
         lead="We run Amazon, TikTok Shop, eBay and Temu for you: listings, pricing, ads, stock and the Buy Box. One accountable operator instead of a crowd of resellers."
         ctas={<><CTA to={contactHref('marketplace-audit')} label="Get a marketplace audit" id="mc-hero" /><CTA to="/portal/demo/channels" label="See the channel view" tone="outline-dark" id="mc-hero-demo" /></>}
-        image="analytics"
-        imageAlt="Sales and traffic charts on a laptop"
+        image="ops"
+        imageAlt="Two people checking stock in a warehouse aisle"
+        full
         aside={<ListingProof />}
       />
 
-      <Section tone="panel" eyebrow="What we control" title="Five things decide who wins a marketplace listing."
-        lead="We take ownership of all five, on every channel we run for you.">
-        <CardGrid cols={3} items={[
-          { title: 'Pricing', body: 'Your minimum advertised price applied on every listing and every channel, checked daily.' },
-          { title: 'Listings', body: 'Titles, images, A+ content and keywords written for how UK shoppers search.' },
-          { title: 'Stock', body: 'Demand forecasts and inbound plans so you never lose rank to a stock out.' },
-          { title: 'Sellers', body: 'Unauthorised sellers found and removed before they undercut your price.' },
-          { title: 'Competitors', body: 'Every lookalike and compatible product built on your demand, with its price, rank and growth.' },
-          { title: 'Ads', body: 'Sponsored Products and TikTok campaigns managed to a target ACoS you set.' },
-        ]} />
+      <Section tone="panel" eyebrow="What we control" title="Six things decide who wins a marketplace listing."
+        lead="We take ownership of all six, on every channel we run for you, and you can watch each one move in your dashboard.">
+        <ControlLevers />
       </Section>
 
       <Section eyebrow="The seller problem" title="Three kinds of seller erode a listing."

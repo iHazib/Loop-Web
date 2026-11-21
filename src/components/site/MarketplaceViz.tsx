@@ -223,7 +223,7 @@ export function CompareLive({ rows }: { rows: { label: string; with: string; wit
             <span className="absolute right-0 -top-1 text-[10.5px] text-muted">your minimum</span>
             <svg viewBox="0 0 240 90" preserveAspectRatio="none" className="w-full h-[78px]" aria-hidden="true">
               <line x1="0" x2="240" y1="34" y2="34" stroke="currentColor" className="text-ink/30" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
-              <motion.path d={w ? STEADY : JAGGED} animate={{ d: w ? STEADY : JAGGED }} transition={{ duration: 0.9, ease: 'easeInOut' }}
+              <motion.path initial={false} animate={{ d: w ? STEADY : JAGGED }} transition={{ duration: 0.9, ease: 'easeInOut' }}
                 fill="none" strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" className={w ? 'stroke-success' : 'stroke-brand-red'} />
             </svg>
           </div>
@@ -416,6 +416,176 @@ export function TakeoverSteps() {
           );
         })}
       </ol>
+    </div>
+  );
+}
+
+/* ───────── What we control: six levers, each with a live view ───────── */
+
+function PriceLever() {
+  const { ref, n } = useTicker(1500, 3);
+  const rows: [string, number, number][] = [['Amazon UK', 6.99, 6.99], ['TikTok Shop', 6.99, 6.99], ['eBay', 5.49, 6.99]];
+  return (
+    <div ref={ref} className="h-full flex flex-col justify-center gap-1.5 px-4 text-[12.5px]">
+      {rows.map(([ch, bad, good], i) => {
+        const fixed = i < 2 || n === 2;
+        const v = fixed ? good : bad;
+        return (
+          <div key={ch} className={`flex items-center justify-between rounded-lg px-3 py-2 border transition-colors ${fixed ? 'bg-surface border-line' : 'bg-red-tint/60 border-brand-red/30'}`}>
+            <span className="font-medium">{ch}</span>
+            <span className="flex items-center gap-2">
+              <motion.span key={v} initial={{ y: -6, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="tnum font-semibold">£{v.toFixed(2)}</motion.span>
+              {fixed ? <Check size={14} className="text-success" aria-hidden="true" /> : <span className="text-[10.5px] font-semibold text-danger">under min</span>}
+            </span>
+          </div>
+        );
+      })}
+      <div className="text-[11px] text-muted pl-1">Minimum price £5.99, checked daily</div>
+    </div>
+  );
+}
+
+function ListingLever() {
+  const { ref, n } = useTicker(900, 6);
+  const items = ['Title', 'Images', 'A+ content', 'Keywords'];
+  const done = Math.min(n, 4);
+  const score = 54 + done * 10;
+  const C = 2 * Math.PI * 26;
+  return (
+    <div ref={ref} className="h-full flex items-center gap-5 px-5">
+      <div className="relative w-[72px] h-[72px] shrink-0">
+        <svg viewBox="0 0 64 64" className="w-full h-full -rotate-90" aria-hidden="true">
+          <circle cx="32" cy="32" r="26" fill="none" strokeWidth="6" className="stroke-sunken" />
+          <motion.circle cx="32" cy="32" r="26" fill="none" strokeWidth="6" strokeLinecap="round" className={score > 80 ? 'stroke-success' : 'stroke-brand-red'}
+            strokeDasharray={C} animate={{ strokeDashoffset: C * (1 - score / 100) }} transition={{ duration: 0.6 }} />
+        </svg>
+        <div className="absolute inset-0 grid place-items-center text-[17px] font-semibold tnum">{score}</div>
+      </div>
+      <ul className="grid gap-1.5 text-[12.5px]">
+        {items.map((t, i) => (
+          <li key={t} className="flex items-center gap-2">
+            <motion.span animate={{ scale: i < done ? 1 : 0.7, opacity: i < done ? 1 : 0.35 }} className={`w-4 h-4 rounded-full grid place-items-center ${i < done ? 'bg-success text-white' : 'bg-sunken'}`}>{i < done && <Check size={10} strokeWidth={3} />}</motion.span>
+            <span className={i < done ? 'text-ink' : 'text-muted'}>{t}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function StockLever() {
+  const { ref, n } = useTicker(1200, 4); // 0..2 cover drops, 3 inbound lands
+  const cover = [6, 4.5, 3, 7][n];
+  return (
+    <div ref={ref} className="h-full flex flex-col justify-center gap-3 px-5 text-[12.5px]">
+      <div className="flex items-baseline justify-between"><span className="text-muted">Weeks of stock cover</span><motion.span key={cover} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[22px] font-semibold tnum">{cover}</motion.span></div>
+      <div className="relative h-3 rounded-full bg-sunken">
+        <motion.div className={`h-full rounded-full ${cover < 4 ? 'bg-warning' : 'bg-success'}`} animate={{ width: `${(cover / 8) * 100}%` }} transition={{ duration: 0.7 }} />
+        <div className="absolute top-[-4px] bottom-[-4px] w-0.5 bg-ink/50" style={{ left: '50%' }} />
+      </div>
+      <div className="flex justify-between text-[11px] text-muted"><span>0</span><span className="-ml-6">reorder point</span><span>8 weeks</span></div>
+      <AnimatePresence mode="wait">
+        <motion.div key={n === 3 ? 'in' : n === 2 ? 'po' : 'ok'} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+          className={`self-start rounded-full px-2.5 py-1 text-[11px] font-semibold ${n === 3 ? 'bg-sunken text-success' : n === 2 ? 'bg-warning/15 text-ink' : 'bg-sunken text-muted'}`}>
+          {n === 3 ? '1,200 units received' : n === 2 ? 'Purchase order raised' : 'Selling 140 a week'}
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function SellersLever() {
+  const { ref, n } = useTicker(1000, 6);
+  const sellers = ['Your seller', 'QuickDeals', 'Bargain Hub', 'ZX Trading', 'Global Supply'];
+  const left = Math.max(1, 5 - n);
+  return (
+    <div ref={ref} className="h-full flex flex-col justify-center gap-1 px-4 text-[12.5px]">
+      {sellers.map((s, i) => (
+        <motion.div key={s} animate={{ opacity: i < left ? 1 : 0.3, x: i < left ? 0 : 8 }}
+          className={`flex items-center justify-between rounded-md px-3 py-1 ${i === 0 ? 'bg-surface border border-line' : ''}`}>
+          <span className={`flex items-center gap-2 ${i >= left ? 'line-through text-muted' : ''}`}><span className={`w-2 h-2 rounded-full ${i === 0 ? 'bg-success' : 'bg-brand-red'}`} />{s}</span>
+          {i === 0 ? <span className="text-[10.5px] font-semibold text-success">authorised</span> : i >= left && <span className="text-[10.5px] font-semibold text-ink">removed</span>}
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+function CompetitorLever() {
+  const { ref, n } = useTicker(1600, 3);
+  const base = [
+    { name: 'Rival Oat Clusters', price: 5.99, rank: [1240, 1180, 1105] },
+    { name: 'Value Oat Bites', price: 4.49, rank: [2900, 2650, 2410] },
+    { name: 'Crunch Co. Bites', price: 6.49, rank: [3300, 3420, 3510] },
+  ];
+  return (
+    <div ref={ref} className="h-full flex flex-col justify-center gap-1.5 px-4 text-[12.5px]">
+      {base.map((c, i) => {
+        const r = c.rank[n], prev = c.rank[Math.max(0, n - 1)];
+        const up = r < prev;
+        return (
+          <div key={c.name} className={`grid grid-cols-[1fr_auto_auto] items-center gap-3 rounded-lg px-3 py-2 border ${i === 1 ? 'bg-red-tint/50 border-brand-red/25' : 'bg-surface border-line'}`}>
+            <span className="font-medium truncate">{c.name}</span>
+            <span className="tnum">£{c.price.toFixed(2)}</span>
+            <motion.span key={r} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className={`tnum text-[11.5px] font-semibold ${n === 0 ? 'text-muted' : up ? 'text-danger' : 'text-success'}`}>
+              #{r.toLocaleString('en-GB')} {n > 0 && (up ? '↑' : '↓')}
+            </motion.span>
+          </div>
+        );
+      })}
+      <div className="text-[11px] text-muted pl-1">Highlighted: cheaper than you and climbing</div>
+    </div>
+  );
+}
+
+function AdsLever() {
+  const { ref, n } = useTicker(1000, 5);
+  const acos = [34, 30, 27, 24, 22][n];
+  const angle = -90 + (acos / 50) * 180;
+  return (
+    <div ref={ref} className="h-full flex items-center justify-center gap-5 px-5">
+      <div className="relative w-[120px] h-[66px]">
+        <svg viewBox="0 0 120 66" className="w-full h-full" aria-hidden="true">
+          <path d="M10 60 A50 50 0 0 1 110 60" fill="none" strokeWidth="10" className="stroke-sunken" strokeLinecap="round" />
+          <path d="M10 60 A50 50 0 0 1 60 10" fill="none" strokeWidth="10" className="stroke-success/60" strokeLinecap="round" />
+          <motion.line x1="60" y1="60" x2="60" y2="18" strokeWidth="3" strokeLinecap="round" className="stroke-ink" style={{ originX: '60px', originY: '60px' }} animate={{ rotate: angle }} transition={{ type: 'spring', stiffness: 80, damping: 14 }} />
+          <circle cx="60" cy="60" r="4" className="fill-ink" />
+        </svg>
+      </div>
+      <div className="text-[12.5px]">
+        <div className="text-muted">ACoS</div>
+        <motion.div key={acos} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className={`text-[26px] leading-none font-semibold tnum ${acos <= 25 ? 'text-success' : 'text-ink'}`}>{acos}%</motion.div>
+        <div className="text-muted mt-1">target 25%</div>
+      </div>
+    </div>
+  );
+}
+
+const LEVERS = [
+  { title: 'Pricing', body: 'Your minimum advertised price applied on every listing and every channel, checked daily.', viz: <PriceLever /> },
+  { title: 'Listings', body: 'Titles, images, A+ content and keywords written for how UK shoppers search.', viz: <ListingLever /> },
+  { title: 'Stock', body: 'Demand forecasts and inbound plans so you never lose rank to a stock out.', viz: <StockLever /> },
+  { title: 'Sellers', body: 'Unauthorised sellers found and removed before they undercut your price.', viz: <SellersLever /> },
+  { title: 'Competitors', body: 'Every lookalike and compatible product built on your demand, with its price, rank and growth.', viz: <CompetitorLever /> },
+  { title: 'Ads', body: 'Sponsored Products and TikTok campaigns managed to a target ACoS you set.', viz: <AdsLever /> },
+];
+
+export function ControlLevers() {
+  return (
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {LEVERS.map((l, i) => (
+        <motion.article key={l.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ delay: (i % 3) * 0.1, duration: 0.45 }}
+          className="group rounded-[22px] bg-canvas border border-line p-2 flex flex-col hover:border-ink/20 transition-colors">
+          <div className="h-[178px] rounded-[16px] bg-surface/70 border border-line/70 overflow-hidden">{l.viz}</div>
+          <div className="px-4 pt-5 pb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="text-[12px] font-semibold text-red-text tnum">0{i + 1}</span>
+              <h3 className="text-[20px] leading-[26px] font-semibold tracking-[-0.015em]">{l.title}</h3>
+            </div>
+            <p className="mt-2 text-[15px] leading-[23px] text-muted">{l.body}</p>
+          </div>
+        </motion.article>
+      ))}
     </div>
   );
 }
