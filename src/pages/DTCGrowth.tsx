@@ -30,7 +30,7 @@ export default function DTCGrowth() {
   return (
     <SitePage>
       <PageHero
-        crumb={{ label: 'Services', to: '/services' }}
+        crumb={{ label: 'What we do', to: '/services' }}
         eyebrow="DTC Growth"
         title="A UK direct store that feels local from the first order."
         lead="UK pricing, UK stock, quick dispatch and returns handled under UK rules. You own the brand and the customer data; we run the store day to day."

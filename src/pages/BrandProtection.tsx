@@ -53,7 +53,7 @@ export default function BrandProtection() {
   return (
     <SitePage>
       <PageHero
-        crumb={{ label: 'Services', to: '/services' }}
+        crumb={{ label: 'What we do', to: '/services' }}
         eyebrow="Brand Protection"
         title="Keep your price and your listings yours."
         lead="We check every listing daily, find unauthorised sellers and grey market stock, gather the evidence and take them down. You see every case in your dashboard."

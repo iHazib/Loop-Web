@@ -29,7 +29,7 @@ export default function RetailExpansion() {
   return (
     <SitePage>
       <PageHero
-        crumb={{ label: 'Services', to: '/services' }}
+        crumb={{ label: 'What we do', to: '/services' }}
         eyebrow="Retail Expansion"
         title="Get your brand ready for UK shop shelves."
         lead="Buyers want proof before they list a new brand. We fix the packaging, pricing and compliance gaps, test with independents, and prepare the pitch for chains."

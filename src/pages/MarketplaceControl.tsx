@@ -1,5 +1,6 @@
 import { CTA, contactHref } from '../components/CTA';
-import { SitePage, PageHero, Section, CardGrid, Steps, Split, Compare, FAQ, CTABand, Related } from '../components/site/Page';
+import { SitePage, PageHero, Section, CardGrid, FAQ, CTABand, Related } from '../components/site/Page';
+import { SellerTypes, CompareLive, TakeoverSteps } from '../components/site/MarketplaceViz';
 
 function ListingProof() {
   const rows: [string, string, string, string][] = [
@@ -30,7 +31,7 @@ export default function MarketplaceControl() {
   return (
     <SitePage>
       <PageHero
-        crumb={{ label: 'Services', to: '/services' }}
+        crumb={{ label: 'What we do', to: '/services' }}
         eyebrow="Marketplace Control"
         title="Own your listings, your price and your sellers."
         lead="We run Amazon, TikTok Shop, eBay and Temu for you: listings, pricing, ads, stock and the Buy Box. One accountable operator instead of a crowd of resellers."
@@ -52,37 +53,37 @@ export default function MarketplaceControl() {
         ]} />
       </Section>
 
-      <Section>
-        <Split
-          image="stacked"
-          imageAlt="A room stacked with cardboard boxes"
-          eyebrow="The seller problem"
-          title="Three kinds of seller erode a listing."
-          body={<p>Each one takes the Buy Box at a lower price and leaves your brand with the reviews. We identify which kind you have before deciding how to deal with it.</p>}
-          points={['Grey market stock: genuine product brought in from outside the UK without permission', 'Lookalikes: a near copy sold on your listing as if it were yours', 'Hijackers: sellers who join your listing with unrelated or poor stock']}
-        />
+      <Section eyebrow="The seller problem" title="Three kinds of seller erode a listing."
+        lead="Each one takes the Buy Box at a lower price and leaves your brand with the reviews. We work out which kind you have before deciding how to deal with it, because each needs a different fix.">
+        <SellerTypes />
       </Section>
 
-      <Section tone="panel" eyebrow="Before and after" title="Same demand. Fewer sellers. A price that holds.">
-        <Compare
-          columns={['With Loopretail', 'Without an operator']}
-          rows={[
-            { label: 'Sellers on your main listings', cells: ['One authorised seller, plus partners you approve', 'Anyone who can buy your stock'] },
-            { label: 'Price', cells: ['Held at or above your minimum', 'Set by whoever wants to clear stock'] },
-            { label: 'Buy Box', cells: ['Held by the authorised seller', 'Rotates between resellers'] },
-            { label: 'Listing content', cells: ['Controlled and kept consistent', 'Edited by any seller'] },
-            { label: 'Reporting', cells: ['Daily dashboard and weekly report', 'None'] },
-          ]}
-        />
-      </Section>
-
-      <Section eyebrow="Getting started" title="How we take over a marketplace.">
-        <Steps steps={[
-          { title: 'Map', body: 'Every seller, listing and pricing gap across the channels you sell on.', time: 'Week 1' },
-          { title: 'Fix', body: 'Clean pricing, rewritten content and a stock plan agreed with you.', time: 'Weeks 2 to 3' },
-          { title: 'Launch', body: 'Live on the first channels with an ad plan and daily monitoring.', time: 'Week 4' },
-          { title: 'Run', body: 'Active management, weekly reports and a monthly review against targets.', time: 'Ongoing' },
+      <Section tone="panel" eyebrow="Before and after" title="Same demand. Fewer sellers. A price that holds."
+        lead="Switch between the two to see what changes when one operator runs the listing.">
+        <CompareLive rows={[
+          { label: 'Sellers on your main listings', with: 'One authorised seller, plus partners you approve', without: 'Anyone who can buy your stock' },
+          { label: 'Price', with: 'Held at or above your minimum', without: 'Set by whoever wants to clear stock' },
+          { label: 'Buy Box', with: 'Held by the authorised seller', without: 'Rotates between resellers' },
+          { label: 'Listing content', with: 'Controlled and kept consistent', without: 'Edited by any seller' },
+          { label: 'Stock', with: 'Forecast and replenished before it runs out', without: 'Runs out, and rank goes with it' },
+          { label: 'Reporting', with: 'Daily dashboard and weekly report', without: 'None' },
         ]} />
+      </Section>
+
+      <Section eyebrow="Getting started" title="How we take over a marketplace."
+        lead="Four phases, about a month from first call to running. You see each step in your dashboard as it happens.">
+        <TakeoverSteps />
+        <div className="mt-10 grid md:grid-cols-[1fr_1.4fr] gap-6 rounded-[22px] bg-canvas border border-line p-6 md:p-8">
+          <div>
+            <h3 className="text-[20px] font-semibold tracking-[-0.015em]">What we need from you</h3>
+            <p className="mt-2 text-[15px] text-muted">Most brands have all of this in a day. We send a checklist after the first call.</p>
+          </div>
+          <ul className="grid sm:grid-cols-2 gap-3">
+            {['Your ASINs or SKU list', 'Who is authorised to sell, and where', 'Minimum and recommended prices', 'Brand Registry access, or the trademark details', 'Stock levels and lead times', 'Any channels you want kept out'].map((t) => (
+              <li key={t} className="flex gap-2.5 text-[15px] leading-[22px]"><span className="mt-[9px] h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />{t}</li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       <Section tone="panel" eyebrow="Questions" title="Marketplace Control FAQ">

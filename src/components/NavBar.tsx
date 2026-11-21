@@ -6,12 +6,14 @@ import { CTA, contactHref } from './CTA';
 
 /* Light top bar on every public page. Solid surface, never transparent over content. */
 
+/* "What we do" menu, in this order. Marketplace Control is the core service, so it sits last
+   as the wide, highlighted item. */
 export const SERVICES = [
-  { label: 'Marketplace Control', desc: 'Amazon, TikTok Shop, eBay and Temu run day to day.', href: '/marketplace-control' },
-  { label: 'Brand Protection', desc: 'Unauthorised sellers and grey stock taken off your listings.', href: '/brand-protection' },
   { label: 'DTC Growth', desc: 'A UK direct store with local stock and returns.', href: '/dtc-growth' },
   { label: 'Retail Expansion', desc: 'Get buyer ready for UK chains and independents.', href: '/retail-expansion' },
   { label: 'UK Market Entry', desc: 'For overseas brands launching in the UK.', href: '/uk-market-entry' },
+  { label: 'Brand Protection', desc: 'Unauthorised sellers and grey stock taken off your listings.', href: '/brand-protection' },
+  { label: 'Marketplace Control', desc: 'Amazon, TikTok Shop, eBay and Temu run day to day: listings, price, sellers, ads and stock.', href: '/marketplace-control' },
 ];
 
 const LINKS = [
@@ -61,20 +63,19 @@ export function NavBar(_props: { darkHero?: boolean } = {}) {
               aria-expanded={svc}
               className={`inline-flex items-center gap-1 text-[14px] font-medium ${inServices ? 'text-ink' : 'text-muted hover:text-ink'}`}
             >
-              Services <ChevronDown size={15} className={`transition-transform ${svc ? 'rotate-180' : ''}`} />
+              What we do <ChevronDown size={15} className={`transition-transform ${svc ? 'rotate-180' : ''}`} />
             </button>
             {svc && (
               <div className="absolute left-1/2 -translate-x-1/2 top-[calc(100%+14px)] w-[560px] bg-surface border border-line rounded-2xl shadow-[0_18px_50px_-20px_rgba(18,22,20,0.35)] p-2 grid grid-cols-2 gap-1">
-                {SERVICES.map((s) => (
-                  <Link key={s.href} to={s.href} className="rounded-xl p-3 hover:bg-canvas">
-                    <span className="block text-[14px] font-semibold text-ink">{s.label}</span>
-                    <span className="block text-[13px] text-muted mt-0.5 leading-snug">{s.desc}</span>
-                  </Link>
-                ))}
-                <Link to="/services" className="rounded-xl p-3 bg-canvas hover:bg-sunken">
-                  <span className="block text-[14px] font-semibold text-ink">All services</span>
-                  <span className="block text-[13px] text-muted mt-0.5 leading-snug">Compare what we run and how we charge.</span>
-                </Link>
+                {SERVICES.map((s, i) => {
+                  const main = i === SERVICES.length - 1;
+                  return (
+                    <Link key={s.href} to={s.href} className={`rounded-xl p-3 ${main ? 'col-span-2 bg-canvas hover:bg-sunken' : 'hover:bg-canvas'}`}>
+                      <span className="block text-[14px] font-semibold text-ink">{s.label}</span>
+                      <span className="block text-[13px] text-muted mt-0.5 leading-snug">{s.desc}</span>
+                    </Link>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -94,7 +95,7 @@ export function NavBar(_props: { darkHero?: boolean } = {}) {
       {open && (
         <div className="lg:hidden border-t border-line bg-surface max-h-[calc(100vh-64px)] overflow-y-auto">
           <div className="px-4 py-4 grid gap-1">
-            <p className="text-[13px] font-medium text-muted px-2 pt-1 pb-2">Services</p>
+            <p className="text-[13px] font-medium text-muted px-2 pt-1 pb-2">What we do</p>
             {SERVICES.map((s) => (
               <Link key={s.href} to={s.href} className="rounded-xl px-2 py-2.5 hover:bg-canvas">
                 <span className="block text-[15px] font-semibold">{s.label}</span>
@@ -102,7 +103,7 @@ export function NavBar(_props: { darkHero?: boolean } = {}) {
               </Link>
             ))}
             <div className="h-px bg-line my-2" />
-            {[{ label: 'All services', to: '/services' }, ...LINKS, { label: 'Contact', to: '/contact' }, { label: 'Client login', to: '/portal/login' }].map((l) => (
+            {[...LINKS, { label: 'Contact', to: '/contact' }, { label: 'Client login', to: '/portal/login' }].map((l) => (
               <Link key={l.to} to={l.to} className="rounded-xl px-2 py-2.5 text-[15px] font-medium hover:bg-canvas">{l.label}</Link>
             ))}
             <div className="pt-3"><CTA to={contactHref('strategy-call')} label="Book a strategy call" id="nav-mobile-book" /></div>
