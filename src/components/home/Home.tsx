@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ArrowUpRight, BarChart3, Globe, Activity, Shield, TrendingUp, GitBranch, Package, RefreshCw, Users, Award, Search, Check } from 'lucide-react';
+import { ArrowUpRight, BarChart3, Globe, Activity, Shield, TrendingUp, GitBranch, Package, RefreshCw, Users, Award, Search, Check, PoundSterling, ShoppingCart, Landmark } from 'lucide-react';
 import { FaAmazon } from 'react-icons/fa';
 import { SiTiktok, SiShopify } from 'react-icons/si';
 import { CTA, contactHref } from '../CTA';
@@ -986,10 +986,10 @@ export function AuditToPilot() {
 /* ───────────────────────── The numbers behind the loop ───────────────────────── */
 
 const NUMBERS = [
-  { value: '£9bn', label: 'Yearly UK cost of counterfeit goods', icon: RefreshCw },
-  { value: '100+', label: 'Brand partners onboarded', icon: Users },
-  { value: '£500m+', label: 'Total sales managed', icon: Globe },
-  { value: '72h', label: 'Breach to marketplace notice', icon: Award },
+  { value: '£9bn', label: 'Yearly UK cost of counterfeit goods', source: 'UK IPO', icon: PoundSterling },
+  { value: '80,500', label: 'UK jobs lost to counterfeiting every year', source: 'UK IPO', icon: Users },
+  { value: '62%', label: 'Share of Amazon units sold by third party sellers', source: 'Marketplace Pulse, Q4 2024', icon: ShoppingCart },
+  { value: '£4bn', label: 'Tax lost each year to the fake goods trade', source: 'OECD', icon: Landmark },
 ];
 
 export function NumbersLoop() {
@@ -1016,6 +1016,7 @@ export function NumbersLoop() {
                   <I size={22} className={`mb-8 ${i === 0 ? 'text-white' : 'text-brand-red'}`} aria-hidden="true" />
                   <dd className="text-[40px] md:text-[56px] leading-none font-semibold tracking-[-0.045em] tnum">{n.value}</dd>
                   <dt className={`mt-3 text-[14px] leading-[20px] max-w-[190px] ${i === 0 ? 'text-white/85' : 'text-muted'}`}>{n.label}</dt>
+                  <p className={`mt-auto pt-4 text-[12px] ${i === 0 ? 'text-white/65' : 'text-muted/80'}`}>Source: {n.source}</p>
                 </motion.div>
               );
             })}
