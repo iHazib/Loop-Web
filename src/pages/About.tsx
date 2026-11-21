@@ -19,7 +19,7 @@ export default function About() {
       <Section tone="panel">
         <Split
           image="forklift"
-          imageAlt="A forklift moving stock between racks"
+          imageAlt="A forklift working between tall racks"
           eyebrow="What we believe"
           title="Brands do not only want sales. They want control."
           body={<>

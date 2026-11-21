@@ -77,7 +77,7 @@ export default function DTCGrowth() {
       <Section>
         <Split
           image="loading"
-          imageAlt="Boxes being loaded into a delivery van"
+          imageAlt="Orders being packed for dispatch"
           eyebrow="Why start direct"
           title="Your D2C store is your first UK market test."
           body={<p>Real UK orders show what sells, at what price and to whom. That data is what marketplace partners and retail buyers ask for.</p>}

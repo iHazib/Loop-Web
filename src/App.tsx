@@ -23,7 +23,7 @@ export default function App() {
         <Section>
           <Split
             image="amazon"
-            imageAlt="Two Amazon shipping boxes"
+            imageAlt="Shipping boxes stacked and ready to go"
             eyebrow="The seller problem"
             title="Every extra seller on your listing costs you price and trust."
             body={<>
@@ -42,7 +42,7 @@ export default function App() {
           <Split
             reverse
             image="loading"
-            imageAlt="Parcels stacked in a delivery van"
+            imageAlt="Orders being packed for dispatch"
             eyebrow="Exclusive UK partner"
             title="Give one partner the UK. We run every channel."
             body={<>

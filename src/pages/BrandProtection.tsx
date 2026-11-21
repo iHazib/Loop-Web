@@ -103,7 +103,7 @@ export default function BrandProtection() {
       <Section tone="panel">
         <Split
           image="carry"
-          imageAlt="A person packing a cardboard box at a workbench"
+          imageAlt="Someone checking a parcel against an order on their phone"
           eyebrow="Evidence before action"
           title="We build the case before we send the notice."
           body={<p>Marketplaces act on evidence. Every case we escalate carries what Amazon or the seller needs to see, kept in your dashboard so you can review it.</p>}

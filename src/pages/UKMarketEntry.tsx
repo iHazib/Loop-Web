@@ -32,7 +32,7 @@ export default function UKMarketEntry() {
         lead="For brands with no UK team, stock or accounts yet. You make the product; we take on everything between your factory and the UK customer, under one exclusive agreement.">
         <CardGrid cols={4} items={[
           { tag: 'Rights', title: 'Exclusive UK rights', body: 'One agreement makes us your only UK seller, so the channels open clean and stay that way.', image: 'team', imageAlt: 'A meeting around a table' },
-          { tag: 'Stock', title: 'Import and warehousing', body: 'Freight booked, goods received and checked, and stock held in our UK warehouse for every channel.', image: 'forklift', imageAlt: 'A forklift moving pallets in a warehouse' },
+          { tag: 'Stock', title: 'Import and warehousing', body: 'Freight booked, goods received and checked, and stock held in our UK warehouse for every channel.', image: 'forklift', imageAlt: 'A forklift working between tall racks' },
           { tag: 'Direct', title: 'UK store and delivery', body: 'A Shopify store in pounds and British English, next day delivery and returns under UK rules.', image: 'parcel', imageAlt: 'A parcel ready for delivery' },
           { tag: 'Marketplaces', title: 'Every channel at once', body: 'Amazon, TikTok Shop, eBay and Temu launched from the same stock, with protection live from day one.', image: 'phone', imageAlt: 'Shopping on a phone' },
         ]} />

@@ -63,7 +63,7 @@ export default function Services() {
         lead="Any of the services above can be taken one at a time. Brands that want the whole UK handled pick one of these two routes.">
         <CardGrid cols={2} items={[
           {
-            tag: 'Exclusive UK partner', title: 'One seller, every channel', href: '/how-it-works#exclusive', image: 'loading', imageAlt: 'Parcels stacked in a delivery van',
+            tag: 'Exclusive UK partner', title: 'One seller, every channel', href: '/how-it-works#exclusive', image: 'loading', imageAlt: 'Orders being packed for dispatch',
             body: 'You give us exclusive UK rights. We buy the stock and run Amazon, TikTok Shop, eBay, Temu and your UK store as the only authorised seller.',
             points: ['We hold and fund the stock', 'No other UK resellers', 'Exclusivity backs every takedown'],
           },

@@ -10,7 +10,7 @@ export default function HowItWorks() {
         lead="Three ways to work with us, one onboarding process and one dashboard. You set the brand rules, prices and priorities; we run the day to day and report on it."
         ctas={<><CTA to={contactHref('strategy-call')} label="Book a strategy call" tone="red" id="how-hero" /><CTA to="/portal/demo/overview" label="See the dashboard" tone="outline-dark" id="how-hero-demo" /></>}
         image="carry"
-        imageAlt="A person packing a box at a workbench"
+        imageAlt="Someone checking a parcel against an order on their phone"
       />
 
       <Section id="models" eyebrow="Partnership models" title="Three ways to work together."
