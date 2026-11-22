@@ -6,7 +6,7 @@ import type { Dataset, KeepaSnapshot, Offer, Product, ProtectionCase, CaseType, 
    cases for anything that breaks a rule. Cases are de-duplicated: an open case
    with the same type + ASIN + seller is not opened twice.
 
-   Note on minimum prices: UK competition law generally treats pressuring
+   Note on SRPs: UK competition law generally treats pressuring
    resellers to sell at or above a set price as resale price maintenance.
    So price alerts are only raised for sellers who are NOT authorised.
 
@@ -107,7 +107,7 @@ export function greySignals(p: Product, snap: KeepaSnapshot, o: Offer, newThisWe
     if (cheapestEu.gapPct >= 20) signals.push({ key: 'eu_price', label: `Same ASIN is ${gbp(cheapestEu.gbp)} on Amazon ${cheapestEu.market}, ${cheapestEu.gapPct}% under the UK price`, weight: 2 });
     else if (cheapestEu.gapPct >= 10) signals.push({ key: 'eu_price', label: `Same ASIN is ${gbp(cheapestEu.gbp)} on Amazon ${cheapestEu.market}, ${cheapestEu.gapPct}% under the UK price`, weight: 1 });
   }
-  if (o.price != null && p.mapPrice > 0 && o.price < p.mapPrice * 0.85) signals.push({ key: 'undercut', label: 'More than 15% under your minimum price', weight: 1 });
+  if (o.price != null && p.mapPrice > 0 && o.price < p.mapPrice * 0.85) signals.push({ key: 'undercut', label: 'More than 15% under your SRP', weight: 1 });
   if (o.isFBA && newThisWeek) signals.push({ key: 'new_fba', label: 'New to this listing this week with FBA stock', weight: 1 });
   if (o.price != null && p.cost > 0 && o.price < p.cost * 1.6) signals.push({ key: 'near_cost', label: 'Price is close to your landed cost', weight: 1 });
   return { signals, score: signals.reduce((a, x) => a + x.weight, 0), cheapestEu };
@@ -160,9 +160,9 @@ export function evaluate(ds: Dataset): Draft[] {
       if (o.price != null && p.mapPrice > 0 && o.price < p.mapPrice) {
         const gap = (p.mapPrice - o.price) / p.mapPrice;
         out.push(draft('price_below_min', gap > 0.15 ? 'high' : 'medium', p, snap, o.sellerId,
-          `${gbp(p.mapPrice - o.price)} below minimum on ${p.name}`,
-          `${name} is at ${gbp(o.price)}, ${(gap * 100).toFixed(1)}% under the ${gbp(p.mapPrice)} minimum.`,
-          { ...ev, minimum: p.mapPrice, gapPct: +(gap * 100).toFixed(1) }));
+          `${gbp(p.mapPrice - o.price)} below SRP on ${p.name}`,
+          `${name} is at ${gbp(o.price)}, ${(gap * 100).toFixed(1)}% under the ${gbp(p.mapPrice)} SRP.`,
+          { ...ev, srp: p.mapPrice, gapPct: +(gap * 100).toFixed(1) }));
       }
     }
 

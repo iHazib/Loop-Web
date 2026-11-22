@@ -48,8 +48,8 @@ try {
   ok(`Created brand ${brandId}`);
 
   const products = [
-    { 'SKU': 'SMK-1', 'Product name': 'Smoke Product One', 'ASIN': 'B000000001', 'EAN': '5000000000001', 'Cost price (£)': '2.00', 'RRP (£)': '7.99', 'MAP / minimum price (£)': '6.49' },
-    { 'SKU': 'SMK-2', 'Product name': 'Smoke Product Two', 'ASIN': 'B000000002', 'EAN': '5000000000002', 'Cost price (£)': '4.50', 'RRP (£)': '14.99', 'MAP / minimum price (£)': '12.99' },
+    { 'SKU': 'SMK-1', 'Product name': 'Smoke Product One', 'ASIN': 'B000000001', 'EAN': '5000000000001', 'Cost price (£)': '2.00', 'RRP (£)': '7.99', 'SRP (£)': '6.49' },
+    { 'SKU': 'SMK-2', 'Product name': 'Smoke Product Two', 'ASIN': 'B000000002', 'EAN': '5000000000002', 'Cost price (£)': '4.50', 'RRP (£)': '14.99', 'SRP (£)': '12.99' },
   ];
   let r = await call('POST', `/brands/${brandId}/upload/products`, { rows: products });
   if (r.accepted !== 2) throw new Error(`Products: expected 2 accepted, got ${JSON.stringify(r)}`);

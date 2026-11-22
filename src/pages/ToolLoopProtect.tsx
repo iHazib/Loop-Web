@@ -3,7 +3,7 @@ import { CTA, contactHref } from '../components/CTA';
 
 const rules = [
   { tag: 'Rule 1 · High', title: 'Unauthorised seller', body: 'Someone who bought your stock, from you or one of your resellers, and sells it on Amazon without being on your authorised list. We record who they are, their price, whether they ship through Amazon and when they first appeared.' },
-  { tag: 'Rule 2 · Medium to high', title: 'Price below minimum', body: 'An unauthorised seller under your minimum price. The case shows the gap in pounds and percent. Authorised resellers are never flagged on price.' },
+  { tag: 'Rule 2 · Medium to high', title: 'Price below SRP', body: 'An unauthorised seller under your SRP. The case shows the gap in pounds and percent. Authorised resellers are never flagged on price.' },
   { tag: 'Rule 3 · High', title: 'Buy Box lost', body: 'The Buy Box is held by a seller who is not authorised, so your own offer is not the one shoppers see.' },
   { tag: 'Rule 4 · Medium', title: 'Seller count spike', body: 'Three or more new offers on a product within seven days, usually the first sign of a grey stock drop.' },
   { tag: 'Rule 5 · High', title: 'Listing changed', body: 'Your title, brand field or images changed since yesterday. Before and after are saved as evidence.' },
@@ -25,7 +25,7 @@ export default function ToolLoopProtect() {
       />
 
       <Section eyebrow="What it watches" title="Six rules that open a case."
-        lead="Rules run against your own authorised seller list and minimum prices. Until that list exists, sellers are shown but not flagged, so you are never flooded with false alarms.">
+        lead="Rules run against your own authorised seller list and SRPs. Until that list exists, sellers are shown but not flagged, so you are never flooded with false alarms.">
         <CardGrid items={rules} />
       </Section>
 
@@ -43,7 +43,7 @@ export default function ToolLoopProtect() {
           { title: 'What the data shows', body: 'Who is selling, at what price, through FBA or not, who holds the Buy Box, how many offers there are and how the listing has changed.', points: ['Seller names, ratings and country where available', '30 and 90 day price and rank history', 'Daily snapshots kept as evidence'] },
           { title: 'What needs a person', body: 'No data source shows where a seller bought their stock or whether it is genuine. That is why grey market cases go to review and a test buy, never straight to enforcement.', points: ['Test buys: batch codes, packaging, language', 'Supply route investigation', 'Legal letters through your counsel'] },
         ]} />
-        <Note>Coverage today is Amazon UK through Keepa market data. Other marketplaces are covered by our team's manual checks and the reports you receive from them. Minimum price alerts are only raised for sellers who are not authorised: in the UK, pressuring authorised resellers on resale prices can breach competition law.</Note>
+        <Note>Coverage today is Amazon UK through Keepa market data. Other marketplaces are covered by our team's manual checks and the reports you receive from them. SRP alerts are only raised for sellers who are not authorised: in the UK, pressuring authorised resellers on resale prices can breach competition law.</Note>
       </Section>
 
       <Section eyebrow="Questions" title="Loop Protect FAQ">
@@ -55,7 +55,7 @@ export default function ToolLoopProtect() {
         ]} />
       </Section>
 
-      <CTABand title="Find out who is selling your products." body="Send us your ASINs. We will list every seller on them, who looks unauthorised and where prices are below your minimum." topic="brand-protection" label="Get a free seller scan" />
+      <CTABand title="Find out who is selling your products." body="Send us your ASINs. We will list every seller on them, who looks unauthorised and where prices are below your SRP." topic="brand-protection" label="Get a free seller scan" />
       <Related links={[
         { to: '/brand-protection', label: 'Brand Protection service', body: 'Enforcement, test buys and reseller programmes.' },
         { to: '/tools/brand-dashboard', label: 'Brand Dashboard', body: 'Where Loop Protect cases appear.' },

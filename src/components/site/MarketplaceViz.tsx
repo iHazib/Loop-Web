@@ -8,7 +8,7 @@ import { SiTiktok } from 'react-icons/si';
    and the four phases of a takeover. Every figure here is an illustration, labelled as such. */
 
 /* A loop that ticks while the element is on screen, so the visuals replay as people scroll. */
-function useTicker(ms: number, steps: number) {
+export function useTicker(ms: number, steps: number) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
   const [n, setN] = useState(0);
@@ -20,7 +20,7 @@ function useTicker(ms: number, steps: number) {
   return { ref, n, inView };
 }
 
-const card = 'rounded-[18px] bg-surface border border-line';
+export const card = 'rounded-[18px] bg-surface border border-line';
 
 /* ───────── 1. Three kinds of seller ───────── */
 
@@ -145,7 +145,7 @@ const SELLERS: { icon: typeof Globe2; tag: string; title: string; body: string; 
   {
     icon: UserX, tag: 'Hijackers', title: 'Anyone who joins your listing.',
     body: 'Sellers who attach themselves to your listing with unrelated, old or poor stock, win the Buy Box on price and leave your brand to answer the complaints.',
-    signal: 'A seller count spike, a new seller winning the Buy Box, price below your minimum.',
+    signal: 'A seller count spike, a new seller winning the Buy Box, price below your SRP.',
     fix: ['Seen the same day by the daily Keepa check', 'Notice sent and Brand Registry case filed', 'Buy Box recovered and the listing locked down'],
     viz: <HijackViz />,
   },
@@ -220,14 +220,14 @@ export function CompareLive({ rows }: { rows: { label: string; with: string; wit
         <div className={`${card} p-5`}>
           <div className="text-[13px] text-muted">Your price over 30 days</div>
           <div className="relative mt-3">
-            <span className="absolute right-0 -top-1 text-[10.5px] text-muted">your minimum</span>
+            <span className="absolute right-0 -top-1 text-[10.5px] text-muted">your SRP</span>
             <svg viewBox="0 0 240 90" preserveAspectRatio="none" className="w-full h-[78px]" aria-hidden="true">
               <line x1="0" x2="240" y1="34" y2="34" stroke="currentColor" className="text-ink/30" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
               <motion.path initial={false} animate={{ d: w ? STEADY : JAGGED }} transition={{ duration: 0.9, ease: 'easeInOut' }}
                 fill="none" strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" className={w ? 'stroke-success' : 'stroke-brand-red'} />
             </svg>
           </div>
-          <div className="text-[13px] font-medium mt-1">{w ? 'Holds at or above your minimum' : 'Drops whenever a reseller clears stock'}</div>
+          <div className="text-[13px] font-medium mt-1">{w ? 'Holds close to your SRP' : 'Drops whenever a reseller clears stock'}</div>
         </div>
         <div className={`${card} p-5`}>
           <div className="text-[13px] text-muted">Buy Box held by your seller</div>
@@ -277,7 +277,7 @@ function MapViz() {
 }
 
 function FixViz() {
-  const items = ['Minimum price agreed and applied', 'Titles and keywords rewritten', 'Images and A+ content replaced', 'Takedowns filed for 3 sellers', 'Stock plan and first order agreed'];
+  const items = ['SRP agreed and tracked', 'Titles and keywords rewritten', 'Images and A+ content replaced', 'Takedowns filed for 3 sellers', 'Stock plan and first order agreed'];
   return (
     <div className="p-4 md:p-6 grid gap-2 md:gap-2.5 content-center h-full">
       {items.map((t, i) => (
@@ -330,17 +330,17 @@ function RunViz() {
   );
 }
 
-const PHASES = [
+const PHASES: StoryPhase[] = [
   {
     icon: MapIcon, time: 'Week 1', title: 'Map', viz: <MapViz />,
     lead: 'We find every seller, listing and price gap across the channels you sell on, before anything changes.',
-    work: ['Every seller on your ASINs, with authorised status and where they ship from', 'Price gaps against your minimum on each channel', 'Listing health per ASIN: content, images, reviews, Buy Box', 'Competitors and lookalikes built on your demand'],
+    work: ['Every seller on your ASINs, with authorised status and where they ship from', 'Price gaps against your SRP on each channel', 'Listing health per ASIN: content, images, reviews, Buy Box', 'Competitors and lookalikes built on your demand'],
     out: 'An audit with the first fixes ranked by money at stake.',
   },
   {
     icon: Wrench, time: 'Weeks 2 to 3', title: 'Fix', viz: <FixViz />,
     lead: 'We clean up price, content and sellers so the listings are worth scaling.',
-    work: ['Minimum price agreed with you and applied everywhere', 'Titles, images and A+ content rewritten for UK search', 'Notices and Brand Registry cases for unauthorised and grey sellers', 'Stock plan and the first purchase order'],
+    work: ['SRP agreed with you and tracked on every channel', 'Titles, images and A+ content rewritten for UK search', 'Notices and Brand Registry cases for unauthorised and grey sellers', 'Stock plan and the first purchase order'],
     out: 'Clean listings, one price, and a stock plan you have signed off.',
   },
   {
@@ -364,7 +364,13 @@ function WhenSeen({ children }: { children: ReactNode }) {
   return <div ref={ref} className="absolute inset-0">{seen && children}</div>;
 }
 
-export function TakeoverSteps() {
+export type StoryPhase = { icon: typeof MapIcon; time: string; title: string; viz: ReactNode; lead: string; work: string[]; out: string; tag?: string };
+
+export function TakeoverSteps() { return <ScrollStory phases={PHASES} />; }
+
+/* A sticky visual on the left that changes as each phase on the right scrolls past. */
+export function ScrollStory({ phases, step = 'Phase', outLabel = 'You get' }: { phases: StoryPhase[]; step?: string; outLabel?: string }) {
+  const PHASES = phases;
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
   useEffect(() => {
@@ -402,7 +408,7 @@ export function TakeoverSteps() {
                 <div className="flex items-center gap-3">
                   <span className={`w-10 h-10 rounded-xl grid place-items-center transition-colors ${on ? 'bg-brand-red text-white' : 'bg-canvas text-ink'}`}><I size={19} aria-hidden="true" /></span>
                   <div>
-                    <div className="text-[12px] font-medium text-muted">Phase {i + 1} · {p.time}</div>
+                    <div className="text-[12px] font-medium text-muted">{step} {i + 1} · {p.time}{p.tag && <span className="ml-2 rounded-full bg-red-tint text-red-text px-2 py-0.5 text-[11px] font-semibold">{p.tag}</span>}</div>
                     <h3 className="text-[24px] leading-[28px] font-semibold tracking-[-0.02em]">{p.title}</h3>
                   </div>
                 </div>
@@ -410,7 +416,7 @@ export function TakeoverSteps() {
                 <ul className="mt-4 grid gap-2.5">
                   {p.work.map((w) => <li key={w} className="flex gap-2.5 text-[15px] leading-[22px]"><Check size={17} className="text-success shrink-0 mt-[3px]" aria-hidden="true" />{w}</li>)}
                 </ul>
-                <div className="mt-5 rounded-xl bg-canvas px-4 py-3 text-[14px]"><span className="font-semibold">You get: </span>{p.out}</div>
+                <div className="mt-5 rounded-xl bg-canvas px-4 py-3 text-[14px]"><span className="font-semibold">{outLabel}: </span>{p.out}</div>
               </div>
             </li>
           );
@@ -435,12 +441,12 @@ function PriceLever() {
             <span className="font-medium">{ch}</span>
             <span className="flex items-center gap-2">
               <motion.span key={v} initial={{ y: -6, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="tnum font-semibold">£{v.toFixed(2)}</motion.span>
-              {fixed ? <Check size={14} className="text-success" aria-hidden="true" /> : <span className="text-[10.5px] font-semibold text-danger">under min</span>}
+              {fixed ? <Check size={14} className="text-success" aria-hidden="true" /> : <span className="text-[10.5px] font-semibold text-danger">under SRP</span>}
             </span>
           </div>
         );
       })}
-      <div className="text-[11px] text-muted pl-1">Minimum price £5.99, checked daily</div>
+      <div className="text-[11px] text-muted pl-1">SRP £6.99, checked daily</div>
     </div>
   );
 }
@@ -562,7 +568,7 @@ function AdsLever() {
 }
 
 const LEVERS = [
-  { title: 'Pricing', body: 'Your minimum advertised price applied on every listing and every channel, checked daily.', viz: <PriceLever /> },
+  { title: 'Pricing', body: 'Prices tracked against your SRP on every listing and every channel, checked daily.', viz: <PriceLever /> },
   { title: 'Listings', body: 'Titles, images, A+ content and keywords written for how UK shoppers search.', viz: <ListingLever /> },
   { title: 'Stock', body: 'Demand forecasts and inbound plans so you never lose rank to a stock out.', viz: <StockLever /> },
   { title: 'Sellers', body: 'Unauthorised sellers found and removed before they undercut your price.', viz: <SellersLever /> },

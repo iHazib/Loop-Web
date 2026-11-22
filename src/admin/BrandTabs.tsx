@@ -48,7 +48,7 @@ export function ProductsTab({ brandId }: { brandId: string }) {
     setBusy(true); setMsg('');
     try {
       const r = await portalFetch<{ imported: number; notFound: string[]; needCost: string[]; tokensLeft: number | null }>(`/brands/${brandId}/products/import`, { method: 'POST', body: JSON.stringify({ asins: parsed }) });
-      setMsg(`Imported ${r.imported} products from Keepa.${r.notFound.length ? ` Not found on Amazon UK: ${r.notFound.join(', ')}.` : ''}${r.needCost.length ? ` Add cost and minimum price for ${r.needCost.length} of them below.` : ''} Keepa tokens left: ${r.tokensLeft ?? 'unknown'}.`);
+      setMsg(`Imported ${r.imported} products from Keepa.${r.notFound.length ? ` Not found on Amazon UK: ${r.notFound.join(', ')}.` : ''}${r.needCost.length ? ` Add cost and SRP for ${r.needCost.length} of them below.` : ''} Keepa tokens left: ${r.tokensLeft ?? 'unknown'}.`);
       setAsins(''); setRev((x) => x + 1);
     } catch (e) { setMsg((e as Error).message); }
     finally { setBusy(false); }
@@ -75,14 +75,14 @@ export function ProductsTab({ brandId }: { brandId: string }) {
 
       <Box title="Add a product by hand" right={<span className="text-xs text-brand-dark/40">For products not on Amazon, or before the listing is live</span>}>
         <div className="grid sm:grid-cols-3 lg:grid-cols-8 gap-3">
-          {([['sku', 'SKU'], ['name', 'Product name'], ['asin', 'ASIN (optional)'], ['ean', 'EAN'], ['rrp', 'RRP £'], ['cost', 'Cost £'], ['mapPrice', 'Min price £']] as const).map(([k, l]) => (
+          {([['sku', 'SKU'], ['name', 'Product name'], ['asin', 'ASIN (optional)'], ['ean', 'EAN'], ['rrp', 'RRP £'], ['cost', 'Cost £'], ['mapPrice', 'SRP £']] as const).map(([k, l]) => (
             <label key={k} className={`grid gap-1 text-xs text-brand-dark/60 ${k === 'name' ? 'lg:col-span-2' : ''}`}>{l}
               <input className={input} value={add[k]} inputMode={['rrp', 'cost', 'mapPrice'].includes(k) ? 'decimal' : undefined} onChange={(e) => setAdd({ ...add, [k]: k === 'asin' ? e.target.value.toUpperCase() : e.target.value })} />
             </label>
           ))}
         </div>
         <button onClick={addProduct} disabled={!add.sku || !add.name} className="mt-3 rounded-lg bg-brand-red text-white px-4 py-2 text-sm font-semibold disabled:opacity-40">Add product</button>
-        <div className="mt-4"><BulkCsv kind="products" brandId={brandId} help="Many products at once with SKU, name, ASIN, EAN, cost, RRP and minimum price. A SKU that exists is updated." onDone={() => setRev((x) => x + 1)} /></div>
+        <div className="mt-4"><BulkCsv kind="products" brandId={brandId} help="Many products at once with SKU, name, ASIN, EAN, cost, RRP and SRP. A SKU that exists is updated." onDone={() => setRev((x) => x + 1)} /></div>
       </Box>
 
       <Box title="Products on every marketplace" right={<span className="text-xs text-brand-dark/40">Amazon UK and EU from Keepa ({data?.euMarkets || 'DE,FR,IT,ES'}), other channels from the sales sheet</span>}>
@@ -91,7 +91,7 @@ export function ProductsTab({ brandId }: { brandId: string }) {
             <table className="w-full text-sm min-w-[1200px]">
               <thead>
                 <tr className="text-left text-[11px] uppercase tracking-wider text-brand-dark/40">
-                  {['', 'Product', 'ASIN', 'UK price', 'BSR', 'Sellers', 'Buy Box', 'EU cheapest', 'RRP £', 'Cost £', 'Min price £', ''].map((h, i) => <th key={i} className="px-2 pb-2 font-medium whitespace-nowrap">{h}</th>)}
+                  {['', 'Product', 'ASIN', 'UK price', 'BSR', 'Sellers', 'Buy Box', 'EU cheapest', 'RRP £', 'Cost £', 'SRP £', ''].map((h, i) => <th key={i} className="px-2 pb-2 font-medium whitespace-nowrap">{h}</th>)}
                 </tr>
               </thead>
               <tbody>
@@ -113,7 +113,7 @@ export function ProductsTab({ brandId }: { brandId: string }) {
                         <td className="px-2 py-2.5">{cheapest ? <span className={cheapest.gapPct != null && cheapest.gapPct >= 20 ? 'text-violet-700' : ''}>{money(cheapest.gbp)} {cheapest.market}{cheapest.gapPct != null ? ` (${cheapest.gapPct > 0 ? '-' : '+'}${Math.abs(cheapest.gapPct)}%)` : ''}</span> : '–'}</td>
                         <td className="px-2 py-2.5"><input className={`${input} w-20`} inputMode="decimal" value={e.rrp} onChange={(ev) => setEdit({ ...edit, [l.sku]: { ...e, rrp: ev.target.value } })} aria-label={`RRP for ${l.sku}`} /></td>
                         <td className="px-2 py-2.5"><input className={`${input} w-20`} inputMode="decimal" value={e.cost} onChange={(ev) => setEdit({ ...edit, [l.sku]: { ...e, cost: ev.target.value } })} aria-label={`Cost for ${l.sku}`} /></td>
-                        <td className="px-2 py-2.5"><input className={`${input} w-20`} inputMode="decimal" value={e.mapPrice} onChange={(ev) => setEdit({ ...edit, [l.sku]: { ...e, mapPrice: ev.target.value } })} aria-label={`Minimum price for ${l.sku}`} /></td>
+                        <td className="px-2 py-2.5"><input className={`${input} w-20`} inputMode="decimal" value={e.mapPrice} onChange={(ev) => setEdit({ ...edit, [l.sku]: { ...e, mapPrice: ev.target.value } })} aria-label={`SRP for ${l.sku}`} /></td>
                         <td className="px-2 py-2.5 whitespace-nowrap">{dirty ? <button onClick={() => saveRow(l.sku)} className="rounded-lg bg-brand-dark text-white px-3 py-1.5 text-xs">Save</button> : <button onClick={() => removeProduct(l.sku, l.name)} className="text-xs text-brand-dark/40 hover:text-brand-red">Remove</button>}</td>
                       </tr>
                       {open && (

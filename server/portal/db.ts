@@ -279,7 +279,7 @@ export async function saveSellerInfo(rows: { sellerId: string; name: string; rat
   await upsert('portal_keepa_sellers', rows.map((r) => ({ seller_id: r.sellerId, data: r, updated_at: new Date().toISOString() })), 'seller_id');
 }
 
-/* ── Single product edits (cost / RRP / minimum price) ── */
+/* ── Single product edits (cost / RRP / SRP) ── */
 export async function updateProduct(brandId: string, sku: string, patch: { name?: string; cost?: number; rrp?: number; mapPrice?: number }) {
   const row: Record<string, unknown> = {};
   if (patch.name !== undefined) row.name = patch.name;

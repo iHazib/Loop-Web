@@ -29,6 +29,8 @@ export const PHOTO = {
   loading: '1648747067192-790595bc6d5e',
   forklift: '1740914994657-f1cdffdc418e',
   ops: '1664382953403-fc1ac77073a0',
+  inspect: '1700727448575-6f1680cd7d75',
+  testbuy: '1607687441627-27b17d7e44e4',
   stacked: '1684695749267-233af13276d0',
   card: '1596843720750-7de9329da5d7',
 } as const;

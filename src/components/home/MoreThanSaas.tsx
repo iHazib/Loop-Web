@@ -53,7 +53,7 @@ export function MoreThanSaas() {
             <motion.div {...enter(2)} className={`${card} border border-brand-red/25`} style={{ background: 'radial-gradient(circle at top right, #fce9eb 0%, #ffffff 65%)' }}>
               <p className="text-[13px] font-medium text-red-text">Free brand report</p>
               <p className="mt-auto text-[28px] leading-[32px] font-semibold tracking-[-0.03em]">Send your ASINs.<br />See who sells them.</p>
-              <p className="mt-3 text-[14px] leading-[21px] text-muted">Every seller, every price below your minimum and your closest competitors, before you commit to anything.</p>
+              <p className="mt-3 text-[14px] leading-[21px] text-muted">Every seller, every price below your SRP and your closest competitors, before you commit to anything.</p>
               <Link to="/contact?topic=dashboard-demo" className="mt-5 self-start inline-flex items-center gap-1.5 rounded-full bg-brand-red text-white px-3.5 py-1.5 text-[14px] font-medium hover:bg-brand-red-hover">Request it <ArrowUpRight size={14} aria-hidden="true" /></Link>
             </motion.div>
 

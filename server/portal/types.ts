@@ -49,7 +49,7 @@ export interface Product {
   ean: string;
   cost: number; // £ per unit
   rrp: number; // £
-  mapPrice: number; // £ minimum price used for protection alerts
+  mapPrice: number; // £ SRP used for protection alerts
 }
 
 export interface SalesRow {
@@ -221,7 +221,7 @@ export interface Dataset {
 
 export const CASE_LABELS: Record<CaseType, string> = {
   unauthorised_seller: 'Unauthorised seller',
-  price_below_min: 'Price below minimum',
+  price_below_min: 'Price below SRP',
   buybox_lost: 'Buy Box lost',
   seller_spike: 'Seller count spike',
   listing_changed: 'Listing changed',
@@ -232,7 +232,7 @@ export const CASE_LABELS: Record<CaseType, string> = {
 export const CASE_HELP: Partial<Record<CaseType, string>> = {
   unauthorised_seller: 'Someone who bought your stock, from you or one of your resellers, and sells it on Amazon without being on your authorised list.',
   grey_market: 'Stock brought in from Europe or elsewhere and sold in the UK without your permission.',
-  price_below_min: 'An unauthorised seller is pricing below your minimum.',
+  price_below_min: 'An unauthorised seller is pricing below your SRP.',
   buybox_lost: 'A seller who is not authorised holds the Buy Box on your listing.',
   seller_spike: 'Several new sellers joined your listing within a week.',
   listing_changed: 'The title, brand or images on your listing were changed.',

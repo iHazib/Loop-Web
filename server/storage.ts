@@ -238,7 +238,7 @@ const seedPosts: Array<Partial<BlogPost>> = [
       '## The listing is the brand\n\nTo a customer, the product listing **is** your brand. They never see your supply chain — they see a title, six images, a price and a star rating.\n\n### Three ways control slips\n\n- **Pricing** — unauthorised sellers undercut your RRP.\n- **Content** — hijacked listings get the wrong images and weak copy.\n- **Trust** — old stock generates the bad reviews your brand gets blamed for.\n\n> You don\'t argue with the marketplace. You show the proof.',
     coverImage: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80',
     category: 'Marketplace Control',
-    tags: ['Amazon', 'Buy Box', 'MAP'],
+    tags: ['Amazon', 'Buy Box', 'SRP'],
     author: 'Loop Retail',
     status: 'published',
     featured: true,

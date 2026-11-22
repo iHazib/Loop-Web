@@ -10,7 +10,7 @@ const SHEETS: { kind: Kind; title: string; help: string; example: (string | numb
   { kind: 'ads', title: 'Ads', help: 'Weekly. One row per campaign, per week, from each ad platform export.', example: ['2026-11-02', 'Amazon', 'SP Oat Bites Exact', 'Sponsored Products', 180, 42000, 610, 74, 517.26] },
   { kind: 'd2c', title: 'D2C store', help: 'Weekly. One row per week from your Shopify or WooCommerce analytics: sessions, orders, revenue, new and returning customers, refunded orders.', example: ['2026-11-02', 5400, 112, 2890.5, 84, 28, 2] },
   { kind: 'sellers', title: 'Authorised sellers', help: 'Who is allowed to sell. Anyone else on your ASINs opens a protection case.', example: ['Halcyon Direct Ltd', 'A1XXXXXXXXXXXX', 'halcyon_direct', 'All', '2027-12-31'] },
-  { kind: 'products', title: 'Products (bulk)', help: 'Optional. Easier: import from ASINs above, then fill cost and minimum price in the table.', example: ['HAL-OAT-500', 'Oat Bites 500g', 'B0XXXXXXXX', '5060000000011', 2.1, 6.99, 5.99] },
+  { kind: 'products', title: 'Products (bulk)', help: 'Optional. Easier: import from ASINs above, then fill cost and SRP in the table.', example: ['HAL-OAT-500', 'Oat Bites 500g', 'B0XXXXXXXX', '5060000000011', 2.1, 6.99, 5.99] },
   { kind: 'competitors', title: 'Competitors (bulk)', help: 'Optional. Competitor or compatible ASINs per SKU. "Find competitors" does this for you.', example: ['HAL-OAT-500', 'B0YYYYYYYY', 'competitor'] },
 ];
 
@@ -112,7 +112,7 @@ export function DataTab({ brandId, status, canEdit, isStaff, onChanged }: { bran
     setBusy('import'); say('import', '');
     try {
       const r = await portalFetch<{ imported: number; notFound: string[]; needCost: string[] }>(`/brands/${brandId}/products/import`, { method: 'POST', body: JSON.stringify({ asins }) });
-      say('import', `Imported ${r.imported} products from Keepa.${r.notFound.length ? ` Not found on Amazon UK: ${r.notFound.join(', ')}.` : ''}${r.needCost.length ? ` Add cost and minimum price for ${r.needCost.length} products below.` : ''}`);
+      say('import', `Imported ${r.imported} products from Keepa.${r.notFound.length ? ` Not found on Amazon UK: ${r.notFound.join(', ')}.` : ''}${r.needCost.length ? ` Add cost and SRP for ${r.needCost.length} products below.` : ''}`);
       setAsins(''); reloadProducts(); onChanged();
     } catch (e) { say('import', (e as Error).message); } finally { setBusy(''); }
   };
@@ -158,10 +158,10 @@ export function DataTab({ brandId, status, canEdit, isStaff, onChanged }: { bran
         {!isDemo && !canEdit && <p className="text-xs text-muted mt-4">Your login can view this brand. Ask your account manager for manager access to upload or edit.</p>}
       </Card>
 
-      <Card title="Products" right={missing ? <span className="text-amber-700">{missing} need cost or minimum price</span> : `${products?.length ?? 0} products`}>
+      <Card title="Products" right={missing ? <span className="text-amber-700">{missing} need cost or SRP</span> : `${products?.length ?? 0} products`}>
         {canEdit && (
           <div className="mb-5">
-            <p className="text-sm text-muted mb-2">Paste your ASINs (one per line or comma separated). Keepa fills the name, EAN and RRP; you add cost and minimum price.</p>
+            <p className="text-sm text-muted mb-2">Paste your ASINs (one per line or comma separated). Keepa fills the name, EAN and RRP; you add cost and SRP.</p>
             <div className="flex flex-col sm:flex-row gap-2">
               <textarea value={asins} onChange={(e) => setAsins(e.target.value)} rows={2} placeholder="B0XXXXXXXX, B0YYYYYYYY"
                 className="flex-1 rounded-lg bg-surface border border-line px-3 py-2 text-sm font-mono" />
@@ -176,7 +176,7 @@ export function DataTab({ brandId, status, canEdit, isStaff, onChanged }: { bran
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead><tr className="text-left text-[11px] uppercase tracking-wider text-muted">
-                <th className="px-2 pb-2 font-medium">Product</th><th className="px-2 pb-2 font-medium text-right">Cost £</th><th className="px-2 pb-2 font-medium text-right">RRP £</th><th className="px-2 pb-2 font-medium text-right">Minimum £</th><th />
+                <th className="px-2 pb-2 font-medium">Product</th><th className="px-2 pb-2 font-medium text-right">Cost £</th><th className="px-2 pb-2 font-medium text-right">RRP £</th><th className="px-2 pb-2 font-medium text-right">SRP £</th><th />
               </tr></thead>
               <tbody>{products.map((p) => <ProductRow key={p.sku} p={p} brandId={brandId} canEdit={canEdit} onSaved={onChanged} />)}</tbody>
             </table>

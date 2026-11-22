@@ -442,7 +442,7 @@ export function home(ds: Dataset, now = new Date()) {
 
   const steps = [
     { key: 'products', label: 'Import your products from ASINs', done: withAsin.length > 0, detail: withAsin.length ? `${withAsin.length} products` : 'Paste your ASINs under Data', tab: 'data' },
-    { key: 'pricing', label: 'Add cost and minimum price for every product', done: ds.products.length > 0 && priced.length === ds.products.length, detail: ds.products.length ? `${priced.length} of ${ds.products.length} done` : 'After products are in', tab: 'data' },
+    { key: 'pricing', label: 'Add cost and SRP for every product', done: ds.products.length > 0 && priced.length === ds.products.length, detail: ds.products.length ? `${priced.length} of ${ds.products.length} done` : 'After products are in', tab: 'data' },
     { key: 'sellers', label: 'Upload your authorised seller list', done: ds.sellers.some((s) => s.amazonSellerId), detail: ds.sellers.length ? `${ds.sellers.length} sellers` : 'Switches on seller alerts', tab: 'data' },
     { key: 'keepa', label: 'First Keepa check', done: Boolean(lastKeepa), detail: lastKeepa ? `Last check ${lastKeepa}` : 'Runs daily once products are in', tab: 'protection' },
     { key: 'competitors', label: 'Build competitor sets', done: ds.competitors.length > 0, detail: ds.competitors.length ? `${ds.competitors.length} tracked` : 'Use Find competitors under Data', tab: 'data' },

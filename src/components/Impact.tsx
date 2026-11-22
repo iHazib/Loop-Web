@@ -21,7 +21,7 @@ const milestones = [
 const protectionItems = [
   { num: "01", text: "Rogue-seller sweeps — weekly enforcement across every marketplace we sell on.", bg: "bg-brand-red text-white" },
   { num: "02", text: "Test-buy evidence packs compiled as admissible enforcement documentation.", bg: "bg-brand-dark text-white" },
-  { num: "03", text: "MAP policy enforcement with 72H SLA from breach alert to marketplace notice.", bg: "bg-brand-dark text-white" },
+  { num: "03", text: "SRP monitoring with 72H SLA from breach alert to marketplace notice.", bg: "bg-brand-dark text-white" },
   { num: "04", text: "Brand registry setup across all platforms — Amazon, TikTok Shop, eBay and more.", bg: "bg-brand-dark text-white" },
   { num: "05", text: "Monthly threat reports in plain English — no retainer, baked into the fee.", bg: "bg-gray-200 text-brand-dark" },
 ];

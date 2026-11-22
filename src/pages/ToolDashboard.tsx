@@ -46,7 +46,7 @@ export default function ToolDashboard() {
             { label: 'Rank, price, Buy Box, sellers, reviews', cells: ['Keepa market data (Amazon UK)', 'Daily', 'Your products and tracked competitors'] },
             { label: 'Sales by channel, returns, stock', cells: ['Your weekly sheet', 'Weekly', 'Amazon, TikTok Shop, eBay, Temu, D2C, wholesale'] },
             { label: 'Ad spend and ad sales', cells: ['Your weekly sheet from each ad platform', 'Weekly', 'Amazon, TikTok, eBay, Google, Meta'] },
-            { label: 'Costs and minimum prices', cells: ['You, edited in the dashboard', 'When they change', 'Margin and price alerts'] },
+            { label: 'Costs and SRPs', cells: ['You, edited in the dashboard', 'When they change', 'Margin and price alerts'] },
             { label: 'Authorised sellers', cells: ['You, uploaded once', 'When it changes', 'Protection alerts'] },
           ]}
         />
@@ -55,7 +55,7 @@ export default function ToolDashboard() {
       <Section eyebrow="Getting started" title="Live in a week.">
         <Steps steps={[
           { title: 'Send your ASINs', body: 'Paste them into the dashboard. Product names, barcodes and RRPs fill in from Keepa automatically.', time: 'Day 1' },
-          { title: 'Add costs and minimum prices', body: 'Edit them straight in the products table so margin and price alerts are accurate.', time: 'Day 1' },
+          { title: 'Add costs and SRPs', body: 'Edit them straight in the products table so margin and price alerts are accurate.', time: 'Day 1' },
           { title: 'Upload your authorised sellers', body: 'Seller alerts switch on as soon as the list is in, so you are never flooded with false alarms.', time: 'Day 2' },
           { title: 'Upload last 12 weeks of sales and ads', body: 'From a simple template. Bad rows are rejected with the reason, so you can fix and re upload.', time: 'Days 2 to 5' },
           { title: 'Invite your team', body: 'Managers can upload and edit. Viewers can only look. Everyone sees only your brand.', time: 'Day 5' },

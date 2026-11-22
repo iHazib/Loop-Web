@@ -45,7 +45,7 @@ export default function About() {
       <Section tone="panel" eyebrow="How we grow a brand" title="Controlled growth, in four moves.">
         <Steps steps={[
           { title: 'Map the market', body: 'Who sells the brand today, at what price, on which channels.' },
-          { title: 'Take control', body: 'One authorised operator, clean listings and a minimum price.' },
+          { title: 'Take control', body: 'One authorised operator, clean listings and a steady price.' },
           { title: 'Protect', body: 'Daily checks, evidence and enforcement against anyone breaking the rules.' },
           { title: 'Scale what works', body: 'More channels and retail, using the data from the first ones.' },
         ]} />

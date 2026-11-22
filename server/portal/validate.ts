@@ -11,7 +11,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 /** Header aliases → field name. */
 const FIELDS: Record<UploadKind, Record<string, string[]>> = {
-  products: { sku: ['sku'], name: ['productname', 'name'], asin: ['asin'], ean: ['ean', 'barcode'], cost: ['costprice', 'cost', 'costprice£'], rrp: ['rrp', 'rrp£'], mapPrice: ['mapminimumprice', 'mapprice', 'map', 'minimumprice', 'mapminimumprice£', 'map£'] },
+  products: { sku: ['sku'], name: ['productname', 'name'], asin: ['asin'], ean: ['ean', 'barcode'], cost: ['costprice', 'cost', 'costprice£'], rrp: ['rrp', 'rrp£'], mapPrice: ['srp', 'srp£', 'suggestedretailprice', 'mapminimumprice', 'mapprice', 'map', 'minimumprice', 'mapminimumprice£', 'map£'] },
   sales: { weekStart: ['weekstarting', 'weekstart', 'week'], channel: ['channel'], sku: ['sku'], units: ['unitssold', 'units'], revenue: ['revenueincvat', 'revenue', 'revenue£incvat', 'revenue£'], returns: ['returnsunits', 'returns'], fees: ['marketplacefees', 'fees', 'marketplacefees£', 'fees£'], stock: ['stockonhandatweekend', 'stock', 'stockonhand'] },
   ads: { weekStart: ['weekstarting', 'weekstart', 'week'], channel: ['channel'], campaign: ['campaignname', 'campaign'], campaignType: ['campaigntype', 'type'], spend: ['spend', 'spend£'], impressions: ['impressions'], clicks: ['clicks'], orders: ['orders'], adSales: ['adsales', 'adsales£', 'sales'] },
   sellers: { sellerName: ['sellername', 'name'], amazonSellerId: ['amazonsellerid', 'sellerid'], ebayUsername: ['ebayusernameoptional', 'ebayusername', 'ebay'], skus: ['authorisedskus', 'skus'], validUntil: ['validuntil'] },
@@ -68,7 +68,7 @@ export function validate(kind: UploadKind, rows: Record<string, unknown>[], know
       if (!r.sku) return bad(n, 'SKU is missing');
       if (!r.name) return bad(n, 'Product name is missing');
       const cost = money(r.cost), rrp = money(r.rrp), mapPrice = money(r.mapPrice);
-      if (cost == null || rrp == null || mapPrice == null) return bad(n, 'Cost, RRP and MAP must be numbers');
+      if (cost == null || rrp == null || mapPrice == null) return bad(n, 'Cost, RRP and SRP must be numbers');
       if (r.asin && !/^[A-Z0-9]{10}$/i.test(r.asin)) return bad(n, `ASIN "${r.asin}" should be 10 letters or digits`);
       return { sku: r.sku, name: r.name, asin: (r.asin ?? '').toUpperCase(), ean: r.ean ?? '', cost, rrp, mapPrice } satisfies Product;
     }
@@ -122,7 +122,7 @@ export function validate(kind: UploadKind, rows: Record<string, unknown>[], know
 
 /** Column headers for each downloadable template. */
 export const TEMPLATES: Record<UploadKind, string[]> = {
-  products: ['SKU', 'Product name', 'ASIN', 'EAN', 'Cost price (£)', 'RRP (£)', 'MAP / minimum price (£)'],
+  products: ['SKU', 'Product name', 'ASIN', 'EAN', 'Cost price (£)', 'RRP (£)', 'SRP (£)'],
   sales: ['Week starting', 'Channel', 'SKU', 'Units sold', 'Revenue (£, inc VAT)', 'Returns (units)', 'Marketplace fees (£)', 'Stock on hand at week end'],
   ads: ['Week starting', 'Channel', 'Campaign name', 'Campaign type', 'Spend (£)', 'Impressions', 'Clicks', 'Orders', 'Ad sales (£)'],
   sellers: ['Seller name', 'Amazon seller ID', 'eBay username (optional)', 'Authorised SKUs', 'Valid until'],

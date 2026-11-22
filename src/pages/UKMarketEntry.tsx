@@ -56,7 +56,7 @@ export default function UKMarketEntry() {
         <Steps steps={[
           { title: 'Readiness review', body: 'Range, compliance, labelling, pricing and margin checked against UK channels. You get a clear list of what is ready and what is not.', time: 'Week 1' },
           { title: 'Channel plan', body: 'Which channel first (usually Amazon UK or a UK D2C store), which products, launch prices and first stock quantities.', time: 'Week 2' },
-          { title: 'Set up', body: 'Accounts, listings, Brand Registry route, authorised seller list and minimum prices loaded into Loop Protect.', time: 'Weeks 2 to 4' },
+          { title: 'Set up', body: 'Accounts, listings, Brand Registry route, authorised seller list and SRPs loaded into Loop Protect.', time: 'Weeks 2 to 4' },
           { title: 'Stock lands', body: 'Goods received in the UK, checked and prepped for FBA and direct orders.', time: 'Weeks 4 to 6' },
           { title: 'Launch and learn', body: 'Ads, reviews and pricing tuned weekly in the dashboard; next channels added once the first one proves demand.', time: 'Weeks 6 to 12' },
         ]} />
@@ -68,7 +68,7 @@ export default function UKMarketEntry() {
           { q: 'Which channel should we start with?', a: 'Usually the one where UK shoppers already search for your category. For most consumer brands that is Amazon UK, with a UK D2C store alongside to own the customer relationship.' },
           { q: 'Can you run the whole UK for us?', a: 'Yes. With full brand handling we import, store and sell the stock under an exclusive UK agreement, across a UK store and every marketplace. You approve prices, content and the plan.' },
           { q: 'Can you hold our stock?', a: 'Yes. Stock is held in the UK and shipped to Amazon and to direct customers from the same place.' },
-          { q: 'How do we stop grey stock from day one?', a: 'Load your authorised seller list and minimum prices into Loop Protect before launch, so any other seller on your listings is flagged from the first daily check.' },
+          { q: 'How do we stop grey stock from day one?', a: 'Load your authorised seller list and SRPs into Loop Protect before launch, so any other seller on your listings is flagged from the first daily check.' },
         ]} />
       </Section>
 

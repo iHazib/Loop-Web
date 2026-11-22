@@ -4,7 +4,7 @@ import { Check } from 'lucide-react';
 const actions = [
   { num: '01', label: 'Rogue-seller sweeps', badge: 'WEEKLY' },
   { num: '02', label: 'Test-buy evidence packs', badge: 'ADMISSIBLE' },
-  { num: '03', label: 'MAP policy enforcement', badge: '72H SLA' },
+  { num: '03', label: 'SRP monitoring', badge: '72H SLA' },
   { num: '04', label: 'Brand registry setup', badge: 'ALL PLATFORMS' },
   { num: '05', label: 'Monthly threat reports', badge: 'PLAIN ENGLISH' },
 ];

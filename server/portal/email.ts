@@ -25,7 +25,7 @@ export type ReportKind = (typeof REPORT_KINDS)[number];
 export const EMAIL_LABELS: Record<AlertKind | ReportKind, { label: string; help: string }> = {
   unauthorised_seller: { label: 'Unauthorised sellers', help: CASE_HELP.unauthorised_seller ?? '' },
   grey_market: { label: 'Grey market stock', help: CASE_HELP.grey_market ?? '' },
-  price: { label: 'Price alerts', help: 'A listing drops below the minimum price, or a rival undercuts you on a key product.' },
+  price: { label: 'Price alerts', help: 'A listing drops below your SRP, or a rival undercuts you on a key product.' },
   buybox: { label: 'Buy Box lost', help: 'A seller who is not authorised takes the Buy Box.' },
   listing_changed: { label: 'Listing changes', help: 'Title, brand or images changed on one of your listings.' },
   supply_chain: { label: 'Supply chain', help: 'Low stock cover and products about to run out.' },
@@ -117,7 +117,7 @@ export function preview(ds: Dataset, kind: AlertKind | ReportKind) {
       const an = metrics.analysis(ds);
       for (const p of an.products) if (p.cheapest === false && p.price != null && p.lowestCompetitor != null && p.price - p.lowestCompetitor > 0.5) items.push({ title: `Undercut on ${p.name}`, detail: `You £${p.price.toFixed(2)}, lowest rival £${p.lowestCompetitor.toFixed(2)}` });
       subject = `Price alerts: ${items.length} to look at`;
-      heading = 'Price alerts'; intro = 'Sellers below your minimum price, and rivals now cheaper than you on key products.';
+      heading = 'Price alerts'; intro = 'Sellers below your SRP, and rivals now cheaper than you on key products.';
       break;
     }
     case 'buybox':

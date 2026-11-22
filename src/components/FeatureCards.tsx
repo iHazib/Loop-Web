@@ -106,7 +106,7 @@ export function FeatureCards() {
             <div className="relative z-10">
               <p className="text-xs font-semibold tracking-widest text-white/60 uppercase mb-3">Free brand report</p>
               <p className="font-display text-3xl font-bold text-white tracking-tight leading-tight">Send your ASINs.<br />See who sells them.</p>
-              <p className="text-xs text-gray-500 mt-4">Sellers, prices below your minimum and your top competitors, before you commit to anything.</p>
+              <p className="text-xs text-gray-500 mt-4">Sellers, prices below your SRP and your top competitors, before you commit to anything.</p>
               <Link to="/contact?topic=dashboard-demo" data-cta="home-features-report" className="mt-5 inline-flex items-center gap-2 bg-brand-red/20 border border-brand-red/40 text-white text-[10px] font-mono tracking-widest px-3 py-1.5 rounded-full hover:bg-brand-red/40">REQUEST IT <ArrowRight size={11} /></Link>
             </div>
           </motion.div>

@@ -5,7 +5,7 @@ import { SellerTypes, CompareLive, TakeoverSteps, ControlLevers } from '../compo
 function ListingProof() {
   const rows: [string, string, string, string][] = [
     ['Loopretail (authorised)', '£5.49', 'FBA', 'Buy Box'],
-    ['QuickDeals Trading', '£4.97', 'FBA', 'Below minimum'],
+    ['QuickDeals Trading', '£4.97', 'FBA', 'Below SRP'],
     ['Global Supply Hub', '£5.20', 'Merchant', 'Not authorised'],
   ];
   return (
@@ -56,7 +56,7 @@ export default function MarketplaceControl() {
         lead="Switch between the two to see what changes when one operator runs the listing.">
         <CompareLive rows={[
           { label: 'Sellers on your main listings', with: 'One authorised seller, plus partners you approve', without: 'Anyone who can buy your stock' },
-          { label: 'Price', with: 'Held at or above your minimum', without: 'Set by whoever wants to clear stock' },
+          { label: 'Price', with: 'Held close to your SRP', without: 'Set by whoever wants to clear stock' },
           { label: 'Buy Box', with: 'Held by the authorised seller', without: 'Rotates between resellers' },
           { label: 'Listing content', with: 'Controlled and kept consistent', without: 'Edited by any seller' },
           { label: 'Stock', with: 'Forecast and replenished before it runs out', without: 'Runs out, and rank goes with it' },
@@ -73,7 +73,7 @@ export default function MarketplaceControl() {
             <p className="mt-2 text-[15px] text-muted">Most brands have all of this in a day. We send a checklist after the first call.</p>
           </div>
           <ul className="grid sm:grid-cols-2 gap-3">
-            {['Your ASINs or SKU list', 'Who is authorised to sell, and where', 'Minimum and recommended prices', 'Brand Registry access, or the trademark details', 'Stock levels and lead times', 'Any channels you want kept out'].map((t) => (
+            {['Your ASINs or SKU list', 'Who is authorised to sell, and where', 'Your SRP and RRP for each product', 'Brand Registry access, or the trademark details', 'Stock levels and lead times', 'Any channels you want kept out'].map((t) => (
               <li key={t} className="flex gap-2.5 text-[15px] leading-[22px]"><span className="mt-[9px] h-1.5 w-1.5 rounded-full bg-brand-red shrink-0" aria-hidden="true" />{t}</li>
             ))}
           </ul>

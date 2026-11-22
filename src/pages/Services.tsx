@@ -99,7 +99,7 @@ export default function Services() {
         <Steps steps={[
           { title: 'Audit', body: 'We review your listings, prices, sellers, stock and compliance across UK channels and show where revenue and control are leaking.', time: 'Week 1' },
           { title: 'Plan', body: 'A channel plan with priorities, stock levels, pricing rules and the protection set up your brand needs.', time: 'Week 2' },
-          { title: 'Onboard', body: 'Stock lands, listings go live, your authorised seller list and minimum prices are loaded into Loop Protect.', time: 'Weeks 3 to 4' },
+          { title: 'Onboard', body: 'Stock lands, listings go live, your authorised seller list and SRPs are loaded into Loop Protect.', time: 'Weeks 3 to 4' },
           { title: 'Run and report', body: 'Weekly operations, a live dashboard and a monthly review on growth, margin and protection.', time: 'Ongoing' },
         ]} />
       </Section>

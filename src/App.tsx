@@ -29,7 +29,7 @@ export default function App() {
               <p>Stock leaks out through distributors, clearance deals and trade accounts. Some of it comes back in from Europe with the wrong labels. Each new seller undercuts the last, the Buy Box moves, and your UK partners stop ordering.</p>
               <p>We map who is selling, at what price and from where, then close the gaps one seller at a time.</p>
             </>}
-            points={['Authorised seller list checked every day', 'Minimum price breaches flagged with the gap in pounds', 'Test buys and Brand Registry reports when a seller will not stop']}
+            points={['Authorised seller list checked every day', 'Prices under your SRP flagged with the gap in pounds', 'Test buys and Brand Registry reports when a seller will not stop']}
           >
             <div className="pt-2"><CTA to="/brand-protection" label="How we protect brands" tone="dark" id="home-seller" /></div>
           </Split>
@@ -63,7 +63,7 @@ export default function App() {
           lead="Every client gets a login. The numbers update daily from Keepa for Amazon UK, and from your weekly sheets for every other channel.">
           <CardGrid items={[
             { tag: 'Every client', title: 'Brand Dashboard', body: 'Sales by channel, ads, stock cover and rank in one place, with a weekly report you can save as a PDF.', href: '/tools/brand-dashboard' },
-            { tag: 'Protection', title: 'Loop Protect', body: 'Who is on your listings, who is below your minimum price and which stock looks like grey market, emailed to your team.', href: '/tools/loop-protect' },
+            { tag: 'Protection', title: 'Loop Protect', body: 'Who is on your listings, who is below your SRP and which stock looks like grey market, emailed to your team.', href: '/tools/loop-protect' },
             { tag: 'Research', title: 'Competitor Analysis', body: 'Search any product to see who is cheaper, who is climbing in rank and which compatible listings went live this month.', href: '/tools/competitor-analysis' },
           ]} />
           <ToolsPreview dark />

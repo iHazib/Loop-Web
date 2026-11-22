@@ -68,7 +68,7 @@ export default function HowItWorks() {
           <div className="rounded-2xl bg-surface border border-line p-6">
             <h3 className="text-[19px] leading-[25px] font-semibold tracking-[-0.015em]">What stays yours</h3>
             <ul className="mt-4 grid gap-2.5">
-              {['The brand, trademark and Brand Registry ownership', 'Recommended and minimum prices', 'Approval of listings, images and claims', 'Your customer and sales data, exportable at any time', 'The decision to renew'].map((p) => (
+              {['The brand, trademark and Brand Registry ownership', 'Recommended and suggested retail prices', 'Approval of listings, images and claims', 'Your customer and sales data, exportable at any time', 'The decision to renew'].map((p) => (
                 <li key={p} className="flex gap-2.5 text-[15px] leading-[22px]"><span className="mt-[9px] h-1.5 w-1.5 rounded-full bg-petrol shrink-0" aria-hidden="true" />{p}</li>
               ))}
             </ul>
@@ -80,7 +80,7 @@ export default function HowItWorks() {
         <Steps steps={[
           { title: 'Discovery call', body: 'Your products, channels, margins and what is going wrong today.', time: 'Day 1' },
           { title: 'Audit and opportunity map', body: 'Sellers, prices, listings, stock and compliance reviewed across UK channels. You get a short written plan.', time: 'Days 2 to 10' },
-          { title: 'Agreement', body: 'Partnership model, services, minimum prices, authorised sellers and reporting cadence agreed.', time: 'Days 10 to 14' },
+          { title: 'Agreement', body: 'Partnership model, services, SRPs, authorised sellers and reporting cadence agreed.', time: 'Days 10 to 14' },
           { title: 'Set up', body: 'Dashboard logins for your team, products imported, protection rules live, stock plan agreed.', time: 'Days 14 to 21' },
           { title: 'Go live', body: 'Listings and ads live or taken over, stock flowing, first weekly report.', time: 'Days 21 to 30' },
         ]} />
@@ -96,7 +96,7 @@ export default function HowItWorks() {
 
       <Section tone="off" eyebrow="What we need from you" title="Your side of the partnership.">
         <CardGrid cols={4} items={[
-          { title: 'Product data', body: 'ASINs or barcodes, costs, RRPs and minimum prices.' },
+          { title: 'Product data', body: 'ASINs or barcodes, costs, RRPs and SRPs.' },
           { title: 'Brand rules', body: 'Who is authorised to sell, approved content and pricing guidelines.' },
           { title: 'Access', body: 'Brand Registry user access for enforcement, and ad accounts if we run them.' },
           { title: 'One contact', body: 'A named person who can approve content, prices and enforcement quickly.' },

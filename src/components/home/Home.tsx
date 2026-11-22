@@ -167,7 +167,7 @@ export function LoopFlow() {
               </div>
               {wide && (
                 <ul className="mt-3.5 grid gap-1.5">
-                  {['UK stock', 'Minimum prices', 'Authorised sellers'].map((r, i) => (
+                  {['UK stock', 'SRPs', 'Authorised sellers'].map((r, i) => (
                     <li key={r} className="flex items-center justify-between rounded-lg bg-canvas px-2.5 py-1.5 text-[12px] font-medium">
                       {r}
                       <motion.span className="w-4 h-4 rounded-full bg-success text-white grid place-items-center"
@@ -476,7 +476,7 @@ const METRICS = [
 const FEED = [
   { node: 'Amazon UK', event: 'Listing sync complete', time: '2m', tone: 'bg-success' },
   { node: 'TikTok Shop', event: 'Demand spike on Oat Bites 500g', time: '8m', tone: 'bg-warning' },
-  { node: 'Loop Protect', event: 'New seller below minimum price', time: '14m', tone: 'bg-danger' },
+  { node: 'Loop Protect', event: 'New seller below SRP', time: '14m', tone: 'bg-danger' },
   { node: 'UK warehouse', event: '42 orders dispatched', time: '1h', tone: 'bg-success' },
   { node: 'Own store', event: 'New order #10482', time: '2h', tone: 'bg-petrol' },
 ];
@@ -706,12 +706,12 @@ function ProtectionView() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-3">
         <PKpi label="Sellers on your listings" value="9" change="2 new" tone="down" icon={Users} />
         <PKpi label="Authorised" value="6" icon={Check} />
-        <PKpi label="Below minimum price" value="1" change="High" tone="down" icon={Shield} />
+        <PKpi label="Below SRP" value="1" change="High" tone="down" icon={Shield} />
         <PKpi label="Cases closed this month" value="4" change="Up 2" icon={Award} />
       </div>
       <PCard title="Open cases" right="checked today on Amazon UK">
         <PTable head={['Severity', 'Seller', 'Product', 'What we found', 'Status']} rows={[
-          [<span className="text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-tint text-danger">High</span>, 'QuickDeals Trading', 'Oat Bites 500g', '£4.97, below your £5.49 minimum', 'Notice sent'],
+          [<span className="text-[11px] font-semibold rounded px-1.5 py-0.5 bg-red-tint text-danger">High</span>, 'QuickDeals Trading', 'Oat Bites 500g', '£4.97, below your £5.49 SRP', 'Notice sent'],
           [<span className="text-[11px] font-semibold rounded px-1.5 py-0.5 bg-[#fdf1e3] text-warning">Medium</span>, 'EuroStock GmbH', 'Granola Mix 1kg', 'EU label on a UK listing', 'Test buy ordered'],
           [<span className="text-[11px] font-semibold rounded px-1.5 py-0.5 bg-[#fdf1e3] text-warning">Medium</span>, 'Bargain Hub UK', 'Oat Bites 500g', 'Not on your authorised list', 'Evidence gathered'],
         ]} />
@@ -770,7 +770,7 @@ function DashboardPreview() {
 
 function ProtectPreview() {
   const rows = [
-    { sev: 'High', seller: 'QuickDeals Trading', product: 'Oat Bites 500g', issue: '£4.97, below your £5.49 minimum', status: 'Notice sent' },
+    { sev: 'High', seller: 'QuickDeals Trading', product: 'Oat Bites 500g', issue: '£4.97, below your £5.49 SRP', status: 'Notice sent' },
     { sev: 'Medium', seller: 'EuroStock GmbH', product: 'Granola Mix 1kg', issue: 'EU label on UK listing, likely grey market', status: 'Test buy ordered' },
     { sev: 'Medium', seller: 'Bargain Hub UK', product: 'Oat Bites 500g', issue: 'New seller, not on your authorised list', status: 'Evidence gathered' },
     { sev: 'Low', seller: 'Prime Seller 22', product: 'Snack Box 12', issue: 'Title changed on your listing', status: 'Reverted' },
@@ -781,7 +781,7 @@ function ProtectPreview() {
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div><p className="text-[16px] font-semibold">Open cases</p><p className="text-[12px] text-muted">Checked today on Amazon UK</p></div>
         <div className="flex gap-2 text-[12px]">
-          {[['Sellers on your listings', '9'], ['Authorised', '6'], ['Below minimum', '1']].map(([k, v]) => (
+          {[['Sellers on your listings', '9'], ['Authorised', '6'], ['Below SRP', '1']].map(([k, v]) => (
             <span key={k} className="rounded-lg bg-surface border border-line px-2.5 py-1.5"><span className="font-semibold tnum">{v}</span> <span className="text-muted">{k}</span></span>
           ))}
         </div>
@@ -885,7 +885,7 @@ const STAGES = [
 const BUILT = [
   'Seller sweeps across every marketplace we sell on, every week.',
   'Test buy evidence packs ready for marketplace enforcement.',
-  'Minimum price enforcement, 72 hours from breach to marketplace notice.',
+  'Prices tracked against your SRP, 72 hours from a seller breach to marketplace notice.',
   'Brand Registry set up on Amazon, TikTok Shop, eBay and more.',
   'Monthly threat report in plain English, included in the fee.',
 ];

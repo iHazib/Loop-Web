@@ -1,32 +1,15 @@
 
 import { motion } from 'motion/react';
 import { CTA, contactHref } from '../components/CTA';
-import { SitePage, PageHero, Section, CardGrid, Steps, FAQ, CTABand, Related, Eyebrow, H2, WRAP, Split } from '../components/site/Page';
+import { SitePage, PageHero, Section, FAQ, CTABand, Related, Eyebrow, H2, WRAP, Photo } from '../components/site/Page';
+import { HeroCases, ThreeThreats, SixSignals, EvidencePack, EnforcementStory } from '../components/site/ProtectViz';
 
-/* Brand Protection service page. The radar is the one moving element: it shows what Loop Protect watches. */
-
-function CaseProof() {
-  return (
-    <div className="p-4 grid gap-2">
-      <div className="flex items-center justify-between"><span className="text-[13px] font-semibold">Loop Protect cases</span><span className="text-[12px] text-muted">Example brand</span></div>
-      {[
-        ['High', 'Unauthorised seller on Oat Bites 500g', 'QuickDeals Trading, £4.97 via FBA'],
-        ['High', 'Grey market stock on Protein Bar 12 pack', 'Ships from Germany, 21% under your minimum'],
-        ['Medium', 'Buy Box lost on Oat Bites 500g', 'Global Supply Hub won it at £4.88'],
-      ].map(([sev, t, d]) => (
-        <div key={t} className="flex gap-2.5 rounded-xl border border-line p-2.5">
-          <span className={`text-[11px] font-semibold rounded px-1.5 py-0.5 h-fit ${sev === 'High' ? 'bg-red-tint text-danger' : 'bg-sunken text-warning'}`}>{sev}</span>
-          <p className="text-[13px] leading-[18px]"><span className="font-medium">{t}</span><br /><span className="text-muted">{d}</span></p>
-        </div>
-      ))}
-    </div>
-  );
-}
+/* Brand Protection service page: three threats, six signals, the evidence pack and enforcement through to the supply route. */
 
 function SignalRadar() {
   const dots = [
     { label: 'Authorised seller', x: 26, y: 26, color: '#4cc79a' },
-    { label: 'Price below minimum', x: 80, y: 40, color: '#ff6b77' },
+    { label: 'Price below SRP', x: 80, y: 40, color: '#ff6b77' },
     { label: 'Ships from abroad', x: 40, y: 78, color: '#f0a54a' },
   ];
   return (
@@ -56,19 +39,17 @@ export default function BrandProtection() {
         crumb={{ label: 'What we do', to: '/services' }}
         eyebrow="Brand Protection"
         title="Keep your price and your listings yours."
-        lead="We check every listing daily, find unauthorised sellers and grey market stock, gather the evidence and take them down. You see every case in your dashboard."
-        ctas={<><CTA to={contactHref('protection-audit')} label="Get a free seller audit" id="bp-hero" /><CTA to="/tools/loop-protect" label="How Loop Protect works" tone="outline-dark" id="bp-hero-tool" /></>}
-        image="parcel"
-        imageAlt="A sealed cardboard parcel ready for a test buy check"
-        aside={<CaseProof />}
+        lead="We check every listing on Amazon, Temu, eBay and TikTok Shop daily, find unauthorised sellers, grey market and counterfeit stock, trace where it came from and take it down. You see every case in your dashboard."
+        ctas={<><CTA to={contactHref('protection-audit')} label="Get a free seller audit" id="bp-hero" /><CTA to="/portal/demo/protection" label="Open example cases" tone="outline-dark" id="bp-hero-demo" /></>}
+        image="inspect"
+        imageAlt="Someone checking stock against a clipboard in a warehouse"
+        aside={<HeroCases />}
+        full
       />
 
-      <Section tone="panel" eyebrow="Two threats" title="Unauthorised sellers and grey market stock are different problems."
-        lead="They look the same on a listing. They start in different places, so we treat them with different rules.">
-        <CardGrid cols={2} items={[
-          { tag: 'Unauthorised seller', title: 'Someone who buys your stock and resells it on Amazon without permission.', body: 'Usually a retailer clearing stock, a distributor with overflow, or a trade account that was never meant to sell online.', points: ['Checked against your authorised seller list', 'Seller, price, fulfilment and stock level seen daily', 'Notice first, then a Brand Registry report'] },
-          { tag: 'Grey market', title: 'Genuine stock brought in from Europe or elsewhere and sold here without consent.', body: 'It arrives cheaper, often with the wrong labels and no UK contact details, at prices your UK partners cannot match.', points: ['Seller location and ship from country', 'Price gaps against Amazon DE, FR, IT and ES', 'Label and packaging evidence from test buys'] },
-        ]} />
+      <Section tone="panel" eyebrow="Three threats" title="Three problems that look the same on a listing."
+        lead="Each one starts in a different place, so each gets its own rules, its own evidence and its own fix.">
+        <ThreeThreats />
       </Section>
 
       <section className="px-2 md:px-3 my-3">
@@ -80,7 +61,6 @@ export default function BrandProtection() {
               <p className="text-[16px] leading-[25px] text-white/80 max-w-[500px]">A new seller, a lookalike pack, a genuine product from an unclear supply route. Loop Protect puts the evidence in one case so the next step is clear.</p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <CTA to="/portal/demo/protection" label="Open example cases" tone="light" id="bp-radar-demo" />
-                <CTA to="/tools/loop-protect" label="About the tool" tone="outline-light" id="bp-radar-tool" />
               </div>
             </div>
             <SignalRadar />
@@ -88,44 +68,39 @@ export default function BrandProtection() {
         </div>
       </section>
 
-      <Section eyebrow="What we watch" title="Five signals, checked every day."
-        lead="Amazon UK data comes from Keepa daily. Other channels come from your weekly sheets and our own checks.">
-        <CardGrid cols={3} items={[
-          { title: 'Seller activity', body: 'Who sells your products, where they appear, and whether they are authorised, unknown or grey market.' },
-          { title: 'Price movement', body: 'Sudden drops, undercutting and minimum price breaches that damage what your product is worth.' },
-          { title: 'Listing changes', body: 'Wrong images, hijacked listings, duplicate pages and keyword misuse.' },
-          { title: 'Stock behaviour', body: 'Odd quantities, old stock and clearance supply that point to a leak in distribution.' },
-          { title: 'Counterfeit signals', body: 'Listings and sellers that need a test buy, a packaging check or a batch code review.' },
-          { title: 'Reviews', body: 'Complaints about damaged, old or different product that often trace back to one seller.' },
-        ]} />
+      <Section eyebrow="What we watch" title="Six signals, checked every day."
+        lead="Amazon UK data comes from Keepa daily. Temu, eBay and TikTok Shop come from our own checks and your weekly sheets.">
+        <SixSignals />
       </Section>
 
       <Section tone="panel">
-        <Split
-          image="carry"
-          imageAlt="Someone checking a parcel against an order on their phone"
-          eyebrow="Evidence before action"
-          title="We build the case before we send the notice."
-          body={<p>Marketplaces act on evidence. Every case we escalate carries what Amazon or the seller needs to see, kept in your dashboard so you can review it.</p>}
-          points={['Test buy records with photos of labels and packaging', 'Seller screenshots and price history', 'Batch code and packaging comparisons', 'Listing snapshots and a ready to file evidence pack']}
-        />
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <EvidencePack photo={<Photo k="testbuy" alt="Hands opening a test buy parcel" w={1000} h={750} />} />
+          <div className="flex flex-col gap-4 min-w-0">
+            <Eyebrow>Evidence before action</Eyebrow>
+            <h2 className={H2}>We build the case before we send the notice.</h2>
+            <p className="text-[16px] leading-[25px] text-muted max-w-[520px]">Marketplaces act on evidence. Every case we escalate carries what Amazon, Temu or the seller needs to see, kept in your dashboard so you can review it before anything is sent.</p>
+            <div className="grid sm:grid-cols-2 gap-3 mt-2">
+              {[['Test buys', 'Real orders, photographed on arrival'], ['Seller records', 'Who they are and where they ship from'], ['Price history', '90 days against your SRP'], ['Batch checks', 'Codes matched to your own shipments']].map(([t, d]) => (
+                <div key={t} className="rounded-xl bg-canvas px-4 py-3"><div className="text-[14px] font-semibold">{t}</div><div className="text-[13px] text-muted">{d}</div></div>
+              ))}
+            </div>
+          </div>
+        </div>
       </Section>
 
-      <Section eyebrow="Enforcement" title="From alert to takedown." lead="You approve each action. We do the work and keep the record.">
-        <Steps steps={[
-          { title: 'Flag', body: 'The daily check opens a case and emails your team.', time: 'Day 0' },
-          { title: 'Verify', body: 'Seller checked against your list; test buy where the stock is in doubt.', time: 'Day 1' },
-          { title: 'Notice', body: 'The seller receives the evidence and is asked to stop.', time: 'Within 72 hours' },
-          { title: 'Report', body: 'A Brand Registry report is filed if they keep selling. The case closes when they leave.', time: 'After notice' },
-        ]} />
+      <Section eyebrow="Enforcement" title="From alert to a closed supply route."
+        lead="Six steps. You approve each action, we do the work, and nothing closes until we know where the stock came from.">
+        <EnforcementStory />
       </Section>
 
       <Section tone="panel" eyebrow="Questions" title="Brand protection FAQ">
         <FAQ items={[
           { q: 'Do we need Amazon Brand Registry?', a: 'For reports to Amazon, yes. We can still monitor, test buy and send notices before it is in place, and we help you get registered.' },
-          { q: 'Can you stop a seller who bought genuine stock?', a: 'Often, through your distribution terms and minimum price policy. Where a seller has a legal right to resell, we deal with it through supply and pricing rather than takedowns.' },
+          { q: 'Can you stop a seller who bought genuine stock?', a: 'Often, through your distribution terms and who you supply. Where a seller has a legal right to resell, we deal with it through supply and pricing rather than takedowns.' },
           { q: 'What happens before our authorised list is uploaded?', a: 'Seller alerts stay off so you are not flooded with false cases. Price, Buy Box and listing checks still run.' },
-          { q: 'Is minimum price enforcement legal in the UK?', a: 'Resale price maintenance is restricted in the UK. We apply minimum prices to unauthorised sellers and through agreements with your partners, and take advice on anything borderline.' },
+          { q: 'How do you find out where a seller buys from?', a: 'From the test buy: batch codes, labels and packaging tell us which shipment the stock left your factory in. With the seller storefront and invoice trail, that points to the distributor or trade account behind the leak.' },
+          { q: 'Can you make sellers keep to our SRP?', a: 'No one can force a reseller to keep to a price in the UK: resale price maintenance is not allowed. Your SRP is a suggestion. What we act on is who is allowed to sell, where the stock came from and whether it is genuine, and we report prices against your SRP so you can see the damage.' },
         ]} />
       </Section>
 
